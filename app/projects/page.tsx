@@ -1,28 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { pageMetadata } from '../lib/metadata';
 import JsonLd from '../components/JsonLd';
 import SiteFooter from '../components/SiteFooter';
 import Breadcrumbs, { breadcrumbJsonLd, type Crumb } from '../components/Breadcrumbs';
 import { projects, SITE_URL } from './data';
 
-const title = 'Projects';
 const description =
   'Every project from the Marabunta Labs challenge: VS Code extensions, a Python CLI, web apps, games and a Telegram bot, each with a live link and details.';
 
-export const metadata: Metadata = {
-  title,
+export const metadata: Metadata = pageMetadata({
+  title: 'Projects: Extensions, Apps and Games',
   description,
-  alternates: { canonical: '/projects' },
-  openGraph: {
-    type: 'website',
-    url: '/projects',
-    title: `${title} | Marabunta Labs`,
-    description,
-    siteName: 'Marabunta Labs',
-    locale: 'en_US',
-  },
-};
+  path: '/projects',
+});
 
 const crumbs: Crumb[] = [
   { name: 'Home', path: '/' },

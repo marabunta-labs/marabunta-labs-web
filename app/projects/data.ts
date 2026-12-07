@@ -12,6 +12,8 @@ export interface ProjectLink {
 export interface Project {
   slug: string;
   name: string;
+  /** Short descriptor used in the page title and under the H1. */
+  headline: string;
   /** Position in the 12-month challenge (0 = January). Absent for extra projects. */
   month?: number;
   kind: ProjectKind;
@@ -19,6 +21,8 @@ export interface Project {
   card: { en: string; es: string };
   /** One-line value proposition (meta description base and page subtitle). */
   summary: string;
+  /** Optional meta description when the summary is too short for a good snippet (120-160 chars). */
+  metaDescription?: string;
   /** Paragraphs shown on the detail page. */
   body: string[];
   highlights: string[];
@@ -36,11 +40,13 @@ export interface Project {
 }
 
 export const SITE_URL = 'https://marabunta-labs.vercel.app';
+export const BRAND = 'Marabunta Labs';
 
 export const projects: Project[] = [
   {
     slug: 'cdk-stackmap',
     name: 'CDK Stack Map',
+    headline: 'Visualize AWS CDK in VS Code',
     month: 0,
     kind: 'extension',
     card: {
@@ -75,6 +81,7 @@ export const projects: Project[] = [
   {
     slug: 'file-scout',
     name: 'File Scout',
+    headline: 'Smart File Search for VS Code',
     month: 1,
     kind: 'extension',
     card: {
@@ -109,6 +116,7 @@ export const projects: Project[] = [
   {
     slug: 'movie-ascii',
     name: 'Movie to ASCII',
+    headline: 'Play Videos as ASCII Art',
     month: 2,
     kind: 'cli',
     card: {
@@ -142,6 +150,7 @@ export const projects: Project[] = [
   {
     slug: 'tc-ninja',
     name: 'T&C Ninja',
+    headline: 'Terms and Conditions Chatbot',
     month: 3,
     kind: 'web',
     card: {
@@ -174,6 +183,7 @@ export const projects: Project[] = [
   {
     slug: 'teaserflix',
     name: 'TeaserFlix',
+    headline: 'Discover Movies by Trailer',
     month: 4,
     kind: 'web',
     card: {
@@ -182,6 +192,8 @@ export const projects: Project[] = [
     },
     summary:
       'An infinite, personalised movie trailer feed that works like TikTok, but for cinema.',
+    metaDescription:
+      'TeaserFlix is an infinite, personalised movie trailer feed that works like TikTok, but for cinema. Swipe, like and save films to a watchlist.',
     body: [
       'TeaserFlix lets you scroll through movie trailers one at a time and decide instantly whether a film interests you. It remembers your reactions to surface more of what you like, and lets you save anything to a watchlist you can revisit later.',
       'The feed is an infinite scroll with snapping and no pagination, mixing trending, popular and genre-targeted content. You can filter by streaming platform or genre, search with a poster grid, and open an info panel with cast, runtime, rating, overview and similar movies. Movies without trailers are silently removed from the feed.',
@@ -206,6 +218,7 @@ export const projects: Project[] = [
   {
     slug: 'safe-qr-scanner',
     name: 'Safe QR Scanner',
+    headline: 'Scan QR Codes Safely',
     month: 5,
     kind: 'web',
     card: { en: 'QR Manager', es: 'Gestor de QR' },
@@ -235,6 +248,7 @@ export const projects: Project[] = [
   {
     slug: 'typotris',
     name: 'Typotris',
+    headline: 'Tetris That Spells Your Text',
     month: 6,
     kind: 'web',
     card: {
@@ -242,6 +256,8 @@ export const projects: Project[] = [
       es: 'Juego tipo Tetris: los huecos forman tu mensaje.',
     },
     summary: 'A Tetris board where the gaps left by the pieces spell your message.',
+    metaDescription:
+      'Typotris is a Tetris board where the gaps left by the pieces spell your message. Type a text, watch it build and export it as a PNG or GIF.',
     body: [
       'Typotris is a Tetris board where the gaps left by the pieces spell your message. Type a text and watch the pieces fall until the holes between them draw it.',
       'Every character is precomputed as a self-contained unit: a fixed list of drops that stands on a whole divider row and leaves one behind. A message is assembled by stacking these units, so nothing is searched at runtime and typing HI WORLD renders in under 10 ms.',
@@ -266,6 +282,7 @@ export const projects: Project[] = [
   {
     slug: 'platoplan',
     name: 'PlatoPlan',
+    headline: 'Meal Planner & Shopping Lists',
     month: 7,
     kind: 'web',
     card: {
@@ -298,6 +315,7 @@ export const projects: Project[] = [
   {
     slug: 'cumpleping',
     name: 'CumplePing',
+    headline: 'Telegram Birthday Reminder Bot',
     month: 8,
     kind: 'bot',
     card: {
@@ -306,6 +324,8 @@ export const projects: Project[] = [
     },
     summary:
       'A Telegram bot that remembers your people\u2019s birthdays and prepares the greeting for you.',
+    metaDescription:
+      'CumplePing is a Telegram bot that remembers your people\u2019s birthdays and prepares the greeting for you, with their name and age when known.',
     body: [
       'CumplePing is a Telegram bot that remembers the birthdays of the people you care about and prepares the greeting for you. Messages include the person\u2019s name and, if you know their birth year, the age they turn, ready to copy or send through WhatsApp or Telegram.',
       'You add a birthday with /new, browse the next 30 days, the month or everything with /list, and edit or delete entries from there. Settings let you choose the reminder hour, from 00:00 to 23:00, the time zone and the language. The reminder arrives at your chosen hour in your local time. You can export your data as CSV.',
@@ -330,6 +350,7 @@ export const projects: Project[] = [
   {
     slug: 'face-brawl',
     name: 'Face Brawl',
+    headline: 'Pixel-Art Fighting Game',
     month: 9,
     kind: 'web',
     card: {
@@ -362,6 +383,7 @@ export const projects: Project[] = [
   {
     slug: 'lavatype',
     name: 'Lavatype',
+    headline: 'Write Text in Lava Lamps',
     kind: 'web',
     card: {
       en: 'Messages written in lava lamps.',
@@ -393,6 +415,7 @@ export const projects: Project[] = [
   {
     slug: 'llavero',
     name: 'Llavero',
+    headline: 'Tenant Reviews of Landlords',
     kind: 'web',
     card: {
       en: 'Tenant reviews of landlords and rental agencies (in Spanish).',
@@ -423,6 +446,7 @@ export const projects: Project[] = [
   {
     slug: 'destinos-docentes',
     name: 'Destinos Docentes',
+    headline: 'Map of Schools in Spain',
     kind: 'web',
     card: {
       en: 'Map of every school in Spain for teachers choosing a destination.',
@@ -453,6 +477,7 @@ export const projects: Project[] = [
   {
     slug: 'puntitos',
     name: 'Puntitos',
+    headline: 'Connect-the-Dots Maker',
     kind: 'web',
     card: {
       en: 'Turn any drawing into a connect-the-dots puzzle.',
@@ -484,6 +509,7 @@ export const projects: Project[] = [
   {
     slug: 'poyo',
     name: 'Poyo',
+    headline: 'Map of Benches and Seats',
     kind: 'web',
     card: {
       en: 'A map of benches and places to sit, with reviews and photos.',
@@ -514,6 +540,7 @@ export const projects: Project[] = [
   {
     slug: 'parle-et-joue',
     name: 'Parle et joue',
+    headline: 'French Voice Game for Class',
     kind: 'web',
     card: {
       en: 'Voice game for French classes: students speak and the game reacts.',
@@ -548,5 +575,6 @@ export function getProject(slug: string): Project | undefined {
 }
 
 export function projectDescription(p: Project): string {
-  return p.summary;
+  if (p.metaDescription) return p.metaDescription;
+  return p.summary.length >= 120 ? p.summary : `${p.summary} A Marabunta Labs project.`;
 }

@@ -3,10 +3,11 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
+import { pageMetadata } from '../../lib/metadata';
 import JsonLd from '../../components/JsonLd';
 import SiteFooter from '../../components/SiteFooter';
 import Breadcrumbs, { breadcrumbJsonLd, type Crumb } from '../../components/Breadcrumbs';
-import { getProject, projects, SITE_URL } from '../data';
+import { getProject, projectDescription, projects, SITE_URL } from '../data';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,20 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const path = `/projects/${project.slug}`;
-  return {
-    title: project.name,
-    description: project.summary,
-    alternates: { canonical: path },
-    openGraph: {
-      type: 'website',
-      url: path,
-      title: `${project.name} | Marabunta Labs`,
-      description: project.summary,
-      siteName: 'Marabunta Labs',
-      locale: 'en_US',
-    },
-  };
+  return pageMetadata({
+    title: `${project.name}: ${project.headline}`,
+    description: projectDescription(project),
+    path: `/projects/${project.slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -57,7 +49,7 @@ export default async function ProjectPage({ params }: Props) {
         name: project.name,
         url: project.live.url,
         mainEntityOfPage: `${SITE_URL}${path}`,
-        description: project.summary,
+        description: projectDescription(project),
         applicationCategory: project.schema.category,
         operatingSystem: project.schema.operatingSystem,
         ...(project.schema.inLanguage && { inLanguage: project.schema.inLanguage }),
@@ -80,7 +72,8 @@ export default async function ProjectPage({ params }: Props) {
       <div className="max-w-3xl mx-auto">
         <Breadcrumbs crumbs={crumbs} />
         <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">
-          {project.name}
+          {project.name}{' '}
+          <span className="block text-xl md:text-2xl font-bold text-indigo-400 mt-2">{project.headline}</span>
         </h1>
         <p className="text-lg text-slate-400 leading-relaxed mb-8">{project.summary}</p>
 
