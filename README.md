@@ -54,6 +54,9 @@ npm run dev
 Open http://localhost:3000 with your browser to see the result.
 
 
+### Google Analytics 4 (optional)
+Set `NEXT_PUBLIC_GA_ID` (e.g. `G-XXXXXXXXXX`) at build time to enable GA4. Without it nothing is loaded and the cookie notice does not appear. With it, `app/components/CookieConsent.tsx` shows an Accept / Reject notice and GA4 only loads after the visitor accepts; the "Manage cookies" button (footer and `/privacy`) reopens the choice. Redeploy after changing it.
+
 ## 📂 Project Structure
 ```bash
 .
