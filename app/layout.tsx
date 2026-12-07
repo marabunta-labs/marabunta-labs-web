@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import CookieConsent from "./components/CookieConsent";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,8 +16,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://marabunta-labs.vercel.app"),
-  title: "Marabunta Labs | 12 Projects. 12 Months",
-  description: "Chaos, code, and constant construction. Join the challenge to launch a tech product every 30 days.",
+  title: {
+    default: "Marabunta Labs | 12 Projects. 12 Months",
+    template: "%s | Marabunta Labs",
+  },
+  description: "Marabunta Labs ships a new tech product every 30 days: VS Code extensions, web apps, games and a Telegram bot. Browse every project and follow the challenge.",
+  alternates: { canonical: "/" },
+  authors: [{ name: "Marabunta Labs", url: "https://marabunta-labs.vercel.app" }],
   twitter: {
     card: "summary_large_image",
     site: "@marabunta_labs",
@@ -28,8 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://marabunta-labs.vercel.app",
     title: "Marabunta Labs",
-    description: "Chaos, code, and constant construction. Join the challenge to launch a tech product every 30 days.",
+    description: "Marabunta Labs ships a new tech product every 30 days: VS Code extensions, web apps, games and a Telegram bot. Browse every project and follow the challenge.",
     siteName: "Marabunta Labs",
+    locale: "en_US",
   },
   verification: {
     google: '9E9qC957fjoZRJkZ-oF2MVGW07hf21zbklJXKRMtToY',
@@ -48,6 +55,7 @@ export default function RootLayout({
       >
         {children}
         <Analytics />
+        <CookieConsent privacyHref="/privacy" />
         <div className="bg-noise"></div>
       </body>
     </html>
