@@ -8,6 +8,18 @@ export interface ProjectLink {
   url: string;
 }
 
+/** Launch clip published on X, served from /public/media (H.264, ≤720 px). */
+export interface ProjectMedia {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** true = it was a GIF: plays muted in a loop; false = video with controls. */
+  loop: boolean;
+  /** Original post on X. */
+  x?: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -30,6 +42,7 @@ export interface Project {
   /** Extra links (demo, package registry...). */
   extra?: ProjectLink[];
   github?: string;
+  media?: ProjectMedia;
   schema: {
     type: 'WebApplication' | 'SoftwareApplication';
     category: string;
@@ -70,6 +83,7 @@ export const projects: Project[] = [
       url: 'https://marketplace.visualstudio.com/items?itemName=Marabunta.cdk-stackmap&ssr=false#overview',
     },
     github: 'https://github.com/marabunta-labs/cdk-stackmap',
+    media: { src: '/media/cdk-stackmap.mp4', poster: '/media/cdk-stackmap.jpg', width: 720, height: 364, loop: true, x: 'https://x.com/marabunta_labs/status/2017617979777638726' },
     schema: {
       type: 'SoftwareApplication',
       category: 'DeveloperApplication',
@@ -105,6 +119,7 @@ export const projects: Project[] = [
       url: 'https://marketplace.visualstudio.com/items?itemName=Marabunta.file-scout&ssr=false#overview',
     },
     github: 'https://github.com/marabunta-labs/file-scout',
+    media: { src: '/media/file-scout.mp4', poster: '/media/file-scout.jpg', width: 706, height: 720, loop: true, x: 'https://x.com/marabunta_labs/status/2028238025856028912' },
     schema: {
       type: 'SoftwareApplication',
       category: 'DeveloperApplication',
@@ -139,6 +154,7 @@ export const projects: Project[] = [
     live: { label: 'Install from PyPI', url: 'https://pypi.org/project/movie-ascii/' },
     extra: [{ label: 'Try the Streamlit demo', url: 'https://movie-ascii.streamlit.app' }],
     github: 'https://github.com/marabunta-labs/movie-ascii',
+    media: { src: '/media/movie-ascii.mp4', poster: '/media/movie-ascii.jpg', width: 400, height: 204, loop: true, x: 'https://x.com/marabunta_labs/status/2037995393808535598' },
     schema: {
       type: 'SoftwareApplication',
       category: 'MultimediaApplication',
@@ -172,6 +188,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Open T&C Ninja', url: 'https://tc-ninja.vercel.app/' },
     github: 'https://github.com/marabunta-labs/tc-ninja',
+    media: { src: '/media/tc-ninja.mp4', poster: '/media/tc-ninja.jpg', width: 654, height: 720, loop: false, x: 'https://x.com/marabunta_labs/status/2048501028132139434' },
     schema: {
       type: 'WebApplication',
       category: 'UtilitiesApplication',
@@ -207,6 +224,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Open TeaserFlix', url: 'https://teaserflix.vercel.app/' },
     github: 'https://github.com/marabunta-labs/teaserflix',
+    media: { src: '/media/teaserflix.mp4', poster: '/media/teaserflix.jpg', width: 472, height: 720, loop: false, x: 'https://x.com/marabunta_labs/status/2060425917533430195' },
     schema: {
       type: 'WebApplication',
       category: 'EntertainmentApplication',
@@ -237,6 +255,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Open Safe QR Scanner', url: 'https://secure-qr-scanner.vercel.app/' },
     github: 'https://github.com/marabunta-labs/safe-qr-scanner',
+    media: { src: '/media/safe-qr-scanner.mp4', poster: '/media/safe-qr-scanner.jpg', width: 400, height: 708, loop: true, x: 'https://x.com/marabunta_labs/status/2070033329735270805' },
     schema: {
       type: 'WebApplication',
       category: 'SecurityApplication',
@@ -271,6 +290,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Play Typotris', url: 'https://typotris.vercel.app' },
     github: 'https://github.com/marabunta-labs/typotris',
+    media: { src: '/media/typotris.mp4', poster: '/media/typotris.jpg', width: 350, height: 100, loop: true, x: 'https://x.com/marabunta_labs/status/2084657652534055389' },
     schema: {
       type: 'WebApplication',
       category: 'GameApplication',
@@ -304,6 +324,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Open PlatoPlan', url: 'https://plato-plan.vercel.app/' },
     github: 'https://github.com/marabunta-labs/platoplan',
+    media: { src: '/media/platoplan.mp4', poster: '/media/platoplan.jpg', width: 400, height: 866, loop: true, x: 'https://x.com/marabunta_labs/status/2097812659307434426' },
     schema: {
       type: 'WebApplication',
       category: 'LifestyleApplication',
@@ -339,6 +360,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Open in Telegram', url: 'https://t.me/OfficialCumplepingbot' },
     github: 'https://github.com/marabunta-labs/cumpleping',
+    media: { src: '/media/cumpleping.mp4', poster: '/media/cumpleping.jpg', width: 406, height: 720, loop: false, x: 'https://x.com/marabunta_labs/status/2105385704683651361' },
     schema: {
       type: 'SoftwareApplication',
       category: 'LifestyleApplication',
@@ -372,6 +394,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Play Face Brawl', url: 'https://face-brawl.vercel.app/' },
     github: 'https://github.com/marabunta-labs/face-brawl',
+    media: { src: '/media/face-brawl.mp4', poster: '/media/face-brawl.jpg', width: 720, height: 406, loop: false, x: 'https://x.com/marabunta_labs/status/2113348910492295571' },
     schema: {
       type: 'WebApplication',
       category: 'GameApplication',
@@ -405,6 +428,7 @@ export const projects: Project[] = [
     ],
     live: { label: 'Open Poyo', url: 'https://poyo-megc.onrender.com/' },
     github: 'https://github.com/marabunta-labs/poyo',
+    media: { src: '/media/poyo.mp4', poster: '/media/poyo.jpg', width: 406, height: 720, loop: false, x: 'https://x.com/marabunta_labs/status/2126006880690675723' },
     schema: {
       type: 'WebApplication',
       category: 'MapApplication',

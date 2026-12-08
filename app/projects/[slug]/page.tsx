@@ -6,6 +6,7 @@ import { FaGithub } from 'react-icons/fa6';
 import { pageMetadata } from '../../lib/metadata';
 import JsonLd from '../../components/JsonLd';
 import SiteFooter from '../../components/SiteFooter';
+import ProjectMedia from '../../components/ProjectMedia';
 import Breadcrumbs, { breadcrumbJsonLd, type Crumb } from '../../components/Breadcrumbs';
 import { getProject, projectDescription, projects, SITE_URL } from '../data';
 
@@ -108,6 +109,8 @@ export default async function ProjectPage({ params }: Props) {
             </a>
           )}
         </div>
+
+        {project.media && <ProjectMedia media={project.media} name={project.name} />}
 
         <h2 className="text-xl font-bold text-white mb-3">About {project.name}</h2>
         <div className="space-y-4 leading-relaxed text-slate-400 mb-10">
