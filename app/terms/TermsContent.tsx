@@ -14,8 +14,8 @@ const termsContent = {
         text: 'Todo el código y los proyectos compartidos aquí se ofrecen "tal cual" (as is), sin garantías de ningún tipo. Eres libre de usar el código open source bajo sus respectivas licencias (generalmente MIT), pero no me hago responsable si algo falla en tu entorno.'
       },
       {
-        heading: '2. Donaciones',
-        text: 'Las aportaciones a través de Ko-fi son donaciones voluntarias para apoyar la creación de contenido y el mantenimiento de los servidores. No otorgan derechos de propiedad sobre los proyectos ni garantizan servicios de consultoría privada.'
+        heading: '2. Propinas (Ko-fi)',
+        text: 'Las aportaciones a través de Ko-fi son propinas voluntarias para apoyar el contenido publicado (proyectos, código y artículos) y el mantenimiento de los servidores. No otorgan derechos de propiedad sobre los proyectos ni garantizan servicios de consultoría privada.'
       },
       {
         heading: '3. Propiedad Intelectual',
@@ -33,8 +33,8 @@ const termsContent = {
         text: 'All code and projects shared here are provided "as is", without warranty of any kind. You are free to use the open-source code under its respective licenses (usually MIT), but I am not liable if something breaks in your environment.'
       },
       {
-        heading: '2. Donations',
-        text: 'Contributions via Ko-fi are voluntary donations to support content creation and server maintenance. They do not grant ownership rights over the projects nor guarantee private consulting services.'
+        heading: '2. Tips (Ko-fi)',
+        text: 'Contributions via Ko-fi are voluntary tips to support the published content (projects, code and articles) and server maintenance. They do not grant ownership rights over the projects nor guarantee private consulting services.'
       },
       {
         heading: '3. Intellectual Property',

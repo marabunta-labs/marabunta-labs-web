@@ -24,4 +24,4 @@
 
 ## Optional
 - [Privacy and Cookie Policy](https://marabunta-labs.vercel.app/privacy): Privacy and cookie policy of Marabunta Labs: newsletter emails handled by Kit, cookie-free Vercel Web Analytics, and Google Analytics 4 only with your consent.
-- [Terms of Service](https://marabunta-labs.vercel.app/terms): Terms of service for Marabunta Labs: code and projects are provided as is, Ko-fi contributions are voluntary donations, and the brand remains with the author.
+- [Terms of Service](https://marabunta-labs.vercel.app/terms): Terms of service for Marabunta Labs: code and projects are provided as is, Ko-fi contributions are voluntary tips, and the brand remains with the author.

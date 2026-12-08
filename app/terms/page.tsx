@@ -3,7 +3,7 @@ import { pageMetadata } from '../lib/metadata';
 import TermsContent from './TermsContent';
 
 const description =
-  'Terms of service for Marabunta Labs: code and projects are provided as is, Ko-fi contributions are voluntary donations, and the brand remains with the author.';
+  'Terms of service for Marabunta Labs: code and projects are provided as is, Ko-fi contributions are voluntary tips, and the brand remains with the author.';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
