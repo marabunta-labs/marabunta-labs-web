@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CookieSettingsButton from './CookieSettingsButton';
+import KofiLink from './KofiLink';
 
 // Footer for the server-rendered inner pages (the home page has its own bilingual footer).
 export default function SiteFooter() {
@@ -12,6 +13,7 @@ export default function SiteFooter() {
         <Link href="/privacy" className={link}>Privacy</Link>
         <Link href="/terms" className={link}>Terms</Link>
         <CookieSettingsButton className={link} />
+        <KofiLink className={`${link} focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400`} />
       </nav>
       <p className="mt-4">Marabunta Labs 2026 ©</p>
     </footer>
