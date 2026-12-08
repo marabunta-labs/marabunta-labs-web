@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { motion, Variants } from 'framer-motion';
-import { Hammer, Lock, ExternalLink, Mail, Bug, Globe, ArrowDown, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Hammer, ExternalLink, Mail, Bug, Globe, ArrowDown, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { FaXTwitter, FaGithub } from "react-icons/fa6";
 import { SiKofi } from "react-icons/si";
 import Link from 'next/link';
@@ -47,8 +47,7 @@ const content = {
       months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
     },
     lockedData: [
-      { title: '???', desc: 'Juego Web' },
-      { title: '???', desc: 'Grand Finale' },
+      { title: 'Panel de control', desc: 'El centro de mando de todos los proyectos de Marabunta Labs.' },
     ],
     faq: {
       title: 'Preguntas frecuentes',
@@ -59,7 +58,7 @@ const content = {
         },
         {
           q: '¿En qué consiste el reto de 12 proyectos en 12 meses?',
-          a: 'En 2026 construyo y lanzo un producto tecnológico cada 30 días, en público. Cada tarjeta de arriba es un mes: de enero a octubre ya están lanzados y los dos últimos siguen bloqueados.',
+          a: 'En 2026 construyo y lanzo un producto tecnológico cada 30 días, en público. Cada tarjeta de arriba es un mes: de enero a noviembre ya están lanzados y el de diciembre se está construyendo.',
         },
         {
           q: '¿Qué tipo de proyectos hay?',
@@ -67,7 +66,7 @@ const content = {
         },
         {
           q: '¿El código es abierto?',
-          a: 'Muchos proyectos publican su código en GitHub, normalmente con licencia MIT. Llavero, Destinos Docentes y Parle et joue no tienen repositorio público.',
+          a: 'Muchos proyectos publican su código en GitHub, normalmente con licencia MIT. El panel de control de diciembre es privado.',
         },
         {
           q: '¿Cómo puedo seguir el reto?',
@@ -115,8 +114,7 @@ const content = {
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     },
     lockedData: [
-      { title: '???', desc: 'Web Game' },
-      { title: '???', desc: 'Grand Finale' },
+      { title: 'Control Panel', desc: 'Mission control for every Marabunta Labs project.' },
     ],
     faq: {
       title: 'Frequently asked questions',
@@ -127,7 +125,7 @@ const content = {
         },
         {
           q: 'What is the 12 Projects in 12 Months challenge?',
-          a: 'In 2026 I build and ship one tech product every 30 days, in public. Each card above is one month: January to October have launched and the last two are still locked.',
+          a: 'In 2026 I build and ship one tech product every 30 days, in public. Each card above is one month: January to November have launched and December is being built.',
         },
         {
           q: 'What kind of projects are there?',
@@ -135,7 +133,7 @@ const content = {
         },
         {
           q: 'Is the code open source?',
-          a: 'Many projects publish their code on GitHub, usually under the MIT license. Llavero, Destinos Docentes and Parle et joue do not have a public repository.',
+          a: 'Many projects publish their code on GitHub, usually under the MIT license. The December control panel is private.',
         },
         {
           q: 'How can I follow the challenge?',
@@ -456,14 +454,16 @@ export default function Home() {
                 <motion.div 
                     key={`locked-${index}`} 
                     variants={fadeInUp}
-                    className="relative border rounded-xl p-6 transition-all duration-300 flex flex-col justify-between bg-slate-950/40 border-slate-800/50 opacity-50"
+                    className="relative border rounded-xl p-6 transition-all duration-300 flex flex-col justify-between bg-slate-950/40 border-slate-800/50 opacity-80"
                 >
                 <div>
                     <div className="flex justify-between items-start mb-4">
                     <span className="text-xs font-mono text-slate-500 uppercase tracking-wider bg-slate-900 border border-slate-800 px-2 py-1 rounded">
                         {t.common.months[challengeProjects.length + index]}
                     </span>
-                    <Lock size={16} className="text-slate-600" />
+                    <span className="flex items-center gap-1 text-xs font-medium text-amber-400">
+                      <Hammer size={12} /> {t.common.statusBuild}
+                    </span>
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
                     <p className="text-slate-400 text-sm mb-6 min-h-[40px]">{project.desc}</p>
@@ -477,10 +477,14 @@ export default function Home() {
       {/* --- SECCIÓN 3B: OTRAS APPS EN PRODUCCIÓN --- */}
       <section className="bg-slate-900 pb-24">
         <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-2xl font-bold text-white mb-6">{t.common.moreTitle}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {extraProjects.map((project) => renderCard(project))}
-            </div>
+            {extraProjects.length > 0 && (
+              <>
+                <h2 className="text-2xl font-bold text-white mb-6">{t.common.moreTitle}</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {extraProjects.map((project) => renderCard(project))}
+                </div>
+              </>
+            )}
             <p className="mt-10 text-center">
               <Link href="/projects" className="text-indigo-400 hover:text-indigo-300 font-medium underline">
                 {t.common.allProjects}

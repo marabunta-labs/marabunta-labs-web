@@ -1,6 +1,5 @@
 // Single source of truth for the published Marabunta Labs projects.
-// Copy is written from each project's README. Only public GitHub repos are linked
-// (llavero, destinos-docentes and frances-voz are private, so they have no `github`).
+// Copy is written from each project's README. Only the projects of the 2026 challenge (one per month) are listed.
 
 export type ProjectKind = 'web' | 'extension' | 'cli' | 'bot';
 
@@ -381,135 +380,10 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'lavatype',
-    name: 'Lavatype',
-    headline: 'Write Text in Lava Lamps',
-    kind: 'web',
-    card: {
-      en: 'Messages written in lava lamps.',
-      es: 'Mensajes escritos con lámparas de lava.',
-    },
-    summary:
-      'Messages written in lava lamps: every letter is a blob of simulated wax that takes the shape of the glyph.',
-    body: [
-      'Lavatype writes messages in lava lamps. Every letter is a blob of wax that leaves the pool, takes the shape of the letter on its way up and runs into the wax at the top, and then the next one comes back down.',
-      'The wax is simulated, not keyframed. A few hundred particles of a sticky, viscous fluid each carry a temperature: warm wax rises, cold wax sinks, and two blobs that touch press against each other before they merge. While a letter travels, its wax is held to points that fill the glyph. The timing was tuned against measurements of videos of a real lamp.',
-      'You can use one lamp per letter or a single lamp that carries the letters one after another. There are six lamp shapes (Classic, Cylinder, Capsule, Globe, Rocket and Goblet) or a mix, and three typefaces: Bubble, Balloon and Rounded. Colours come from five presets, or you can pick your own wax, liquid and metal.',
-      'The whole cycle can be exported as a looping GIF rendered offscreen. The interface is in Spanish and English, taken from the browser or picked in the header.',
-    ],
-    highlights: [
-      'Particle-based fluid simulation with temperature',
-      'Six lamp shapes and three typefaces',
-      'Custom wax, liquid and metal colours',
-      'Looping GIF export',
-    ],
-    live: { label: 'Open Lavatype', url: 'https://lavalamp-typo.vercel.app' },
-    github: 'https://github.com/marabunta-labs/lavalamp-typo',
-    schema: {
-      type: 'WebApplication',
-      category: 'MultimediaApplication',
-      operatingSystem: 'Web',
-      inLanguage: ['es', 'en'],
-    },
-  },
-  {
-    slug: 'llavero',
-    name: 'Llavero',
-    headline: 'Tenant Reviews of Landlords',
-    kind: 'web',
-    card: {
-      en: 'Tenant reviews of landlords and rental agencies (in Spanish).',
-      es: 'Opiniones de inquilinos sobre caseros y agencias.',
-    },
-    summary:
-      'A Spanish-language site with tenant reviews of landlords and rental agencies: look at the keychain before you sign.',
-    body: [
-      'Llavero collects tenant opinions about landlords and rental agencies, under the motto \u201cMira el llavero antes de firmar\u201d (look at the keychain before you sign). The site is in Spanish.',
-      'Every review and every reply enters a pending state and is moderated before it appears. A tenant can optionally attach proof of rental, stored in a private bucket, to earn an \u201cAlquiler verificado\u201d (verified rental) seal. Reviews, replies and reports are handled as server actions, and an admin panel supports moderation.',
-      'The project includes anti-spam measures: submission limits per IP for reviews, replies, reports and login, and an optional Cloudflare Turnstile captcha. Emails sent through Resend notify administrators of new submissions and tell authors when their review is published or rejected.',
-      'Sign-in uses a Supabase magic link. The app is built with Next.js and can run in a demo mode with in-memory sample data. The source code is private, so there is no public repository to link.',
-    ],
-    highlights: [
-      'Moderation of every review and reply',
-      '\u201cAlquiler verificado\u201d seal with optional proof of rental',
-      'Rate limits per IP and optional captcha',
-      'Pages for landlords and for community rules',
-    ],
-    live: { label: 'Open Llavero', url: 'https://llavero-two.vercel.app' },
-    schema: {
-      type: 'WebApplication',
-      category: 'LifestyleApplication',
-      operatingSystem: 'Web',
-      inLanguage: ['es'],
-    },
-  },
-  {
-    slug: 'destinos-docentes',
-    name: 'Destinos Docentes',
-    headline: 'Map of Schools in Spain',
-    kind: 'web',
-    card: {
-      en: 'Map of every school in Spain for teachers choosing a destination.',
-      es: 'Mapa de todos los centros educativos de España para docentes que eligen destino.',
-    },
-    summary:
-      'A free tool for teachers choosing a post: every school in Spain on a map, with road distances and anonymous reviews.',
-    body: [
-      'Destinos Docentes is a free tool for teachers who have to choose a destination. It shows all the schools in Spain on a map, with their official code, the real road distance from where you live and anonymous opinions from other teachers. The interface is in Spanish.',
-      'It has three tabs. Explore shows the map with filters for public or private, stage, region and province, plus a search by name, town, province or code. Search near me lists the closest schools to a location you set, with driving time and walking time. My list keeps your chosen schools in the browser, sorted by dragging or by distance, and exports a table or CSV.',
-      'The dataset has 33,080 schools from the 17 autonomous communities plus Ceuta and Melilla, built from the open data of each regional government. Where a source does not publish the stages taught, they are deduced from the type of school, so they are approximate.',
-      'Only teachers with an educational email can write reviews. They rate aspects such as management, students, atmosphere, resources and work-life balance. Reviews do not store the user ID but a keyed hash, so each person can edit their own. Accounts use an email link, with no password.',
-    ],
-    highlights: [
-      'Routes on foot and by car in the map',
-      'Named lists for signed-in users',
-      'Reviews with moderation of reported content',
-      'Free to use',
-    ],
-    live: { label: 'Open Destinos Docentes', url: 'https://destinos-docentes.vercel.app' },
-    schema: {
-      type: 'WebApplication',
-      category: 'EducationalApplication',
-      operatingSystem: 'Web',
-      inLanguage: ['es'],
-    },
-  },
-  {
-    slug: 'puntitos',
-    name: 'Puntitos',
-    headline: 'Connect-the-Dots Maker',
-    kind: 'web',
-    card: {
-      en: 'Turn any drawing into a connect-the-dots puzzle.',
-      es: 'Convierte cualquier dibujo en un juego de unir puntos.',
-    },
-    summary:
-      'Turn any drawing into a connect-the-dots puzzle: upload a picture, edit the dots and print a ready-to-use sheet.',
-    body: [
-      'Puntitos turns any drawing into a connect-the-dots puzzle. Upload a picture, decide which parts become numbered dots and which stay drawn, tweak everything in an editor, and print a ready-to-use sheet. Everything runs in the browser: there is no backend, no accounts, and your images are never uploaded.',
-      'The input can be line art, solid shapes converted to their outline, or photos processed with edge detection, with an adjustable threshold, inversion and smoothing. You paint each part as dots, fixed drawing or ignored. Four difficulty presets, from very easy to hard, plus a free slider, set how many dots you get.',
-      'Separate pieces get their own colour and numbering, using numbers, letters or custom prefixes. The editor lets you move, add and delete dots, drag the numbers, reverse a stroke and undo or redo.',
-      'Print in A4 or Letter, portrait or landscape, in colour or black and white. Export a PDF, optionally with a solution page, or a PNG or SVG. You can save your work as a single .puntitos.json file, try eight built-in examples, and use the interface in English, Spanish, French, German or Portuguese.',
-    ],
-    highlights: [
-      'Skeleton thinning and stroke simplification to place the dots',
-      'Labels placed to avoid overlapping lines and other labels',
-      'Built with Vite, React, TypeScript and jsPDF',
-      'MIT licensed',
-    ],
-    live: { label: 'Open Puntitos', url: 'https://puntitos-puce.vercel.app' },
-    github: 'https://github.com/marabunta-labs/puntitos',
-    schema: {
-      type: 'WebApplication',
-      category: 'EntertainmentApplication',
-      operatingSystem: 'Web',
-      inLanguage: ['en', 'es', 'fr', 'de', 'pt'],
-    },
-  },
-  {
     slug: 'poyo',
     name: 'Poyo',
     headline: 'Map of Benches and Seats',
+    month: 10,
     kind: 'web',
     card: {
       en: 'A map of benches and places to sit, with reviews and photos.',
@@ -535,37 +409,6 @@ export const projects: Project[] = [
       type: 'WebApplication',
       category: 'MapApplication',
       operatingSystem: 'Web',
-    },
-  },
-  {
-    slug: 'parle-et-joue',
-    name: 'Parle et joue',
-    headline: 'French Voice Game for Class',
-    kind: 'web',
-    card: {
-      en: 'Voice game for French classes: students speak and the game reacts.',
-      es: 'Juego de voz para clases de francés: hablas y el juego reacciona.',
-    },
-    summary:
-      'A voice game for French classes: students speak, the screen transcribes it and the game reacts.',
-    body: [
-      'Parle et joue is a voice game for French classes. Students speak, the screen transcribes what they say, and the game reacts to it. It is designed so that the teacher can project it from a computer, with a Projecteur button or the P key.',
-      'The game is organised in themes. In the character theme, students describe hair, eyes and clothes. In directions, they use imperatives and a map. In clothes, they complete weather-based missions. Each theme is made of a vocabulary module, a view and a test, which keeps the interpretation of what students say easy to check.',
-      'Speech recognition uses the Web Speech API of the browser, so Chrome or Edge is recommended for the microphone. The site is static, with no dependencies and no build step.',
-      'The project has a privacy page in French and Spanish. According to the project\u2019s documentation it covers the browser voice feature, a correction step with Gemini, localStorage and cookies. The source code is private, so there is no public repository to link.',
-    ],
-    highlights: [
-      'Projection mode for the classroom',
-      'Three themes: the character, directions and clothes',
-      'Vocabulary tests for how speech is interpreted',
-      'Works in Chrome or Edge',
-    ],
-    live: { label: 'Open Parle et joue', url: 'https://frances-voz.vercel.app' },
-    schema: {
-      type: 'WebApplication',
-      category: 'EducationalApplication',
-      operatingSystem: 'Web',
-      inLanguage: ['fr', 'es'],
     },
   },
 ];

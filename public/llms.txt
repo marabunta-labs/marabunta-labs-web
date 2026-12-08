@@ -15,12 +15,7 @@
 - [PlatoPlan: Meal Planner & Shopping Lists](https://marabunta-labs.vercel.app/projects/platoplan): A meal-planning app that organises your weekly menu, tracks your pantry and builds shopping lists by supermarket aisle. A Marabunta Labs project.
 - [CumplePing: Telegram Birthday Reminder Bot](https://marabunta-labs.vercel.app/projects/cumpleping): CumplePing is a Telegram bot that remembers your people’s birthdays and prepares the greeting for you, with their name and age when known.
 - [Face Brawl: Pixel-Art Fighting Game](https://marabunta-labs.vercel.app/projects/face-brawl): A browser fighting game where your own photo becomes a pixel-art boxer and every hit damages your face. A Marabunta Labs project.
-- [Lavatype: Write Text in Lava Lamps](https://marabunta-labs.vercel.app/projects/lavatype): Messages written in lava lamps: every letter is a blob of simulated wax that takes the shape of the glyph. A Marabunta Labs project.
-- [Llavero: Tenant Reviews of Landlords](https://marabunta-labs.vercel.app/projects/llavero): A Spanish-language site with tenant reviews of landlords and rental agencies: look at the keychain before you sign. A Marabunta Labs project.
-- [Destinos Docentes: Map of Schools in Spain](https://marabunta-labs.vercel.app/projects/destinos-docentes): A free tool for teachers choosing a post: every school in Spain on a map, with road distances and anonymous reviews. A Marabunta Labs project.
-- [Puntitos: Connect-the-Dots Maker](https://marabunta-labs.vercel.app/projects/puntitos): Turn any drawing into a connect-the-dots puzzle: upload a picture, edit the dots and print a ready-to-use sheet. A Marabunta Labs project.
 - [Poyo: Map of Benches and Seats](https://marabunta-labs.vercel.app/projects/poyo): A map of benches and places to sit, with notes, reviews, photos and friends, plus walking routes with stops. A Marabunta Labs project.
-- [Parle et joue: French Voice Game for Class](https://marabunta-labs.vercel.app/projects/parle-et-joue): A voice game for French classes: students speak, the screen transcribes it and the game reacts. A Marabunta Labs project.
 
 ## Optional
 - [Privacy and Cookie Policy](https://marabunta-labs.vercel.app/privacy): Privacy and cookie policy of Marabunta Labs: newsletter emails handled by Kit, cookie-free Vercel Web Analytics, and Google Analytics 4 only with your consent.
