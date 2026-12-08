@@ -54,8 +54,9 @@ export default function ProjectsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-indigo-500 selection:text-white px-6 py-12">
+    <main className="min-h-screen flex flex-col bg-slate-950 text-slate-300 font-sans selection:bg-indigo-500 selection:text-white">
       <JsonLd data={jsonLd} />
+      <div className="flex-1 px-6 py-12">
       <div className="max-w-5xl mx-auto">
         <Breadcrumbs crumbs={crumbs} />
         <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">
@@ -87,8 +88,9 @@ export default function ProjectsPage() {
             </li>
           ))}
         </ul>
-        <SiteFooter />
       </div>
+      </div>
+      <SiteFooter />
     </main>
   );
 }

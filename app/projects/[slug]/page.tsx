@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import { pageMetadata } from '../../lib/metadata';
@@ -68,8 +67,9 @@ export default async function ProjectPage({ params }: Props) {
     'inline-flex items-center gap-2 px-5 py-3 rounded-lg font-bold transition-all';
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-indigo-500 selection:text-white px-6 py-12">
+    <main className="min-h-screen flex flex-col bg-slate-950 text-slate-300 font-sans selection:bg-indigo-500 selection:text-white">
       <JsonLd data={jsonLd} />
+      <div className="flex-1 px-6 py-12">
       <div className="max-w-3xl mx-auto">
         <Breadcrumbs crumbs={crumbs} />
         <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">
@@ -126,19 +126,9 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </ul>
 
-        <p className="text-slate-400">
-          {project.name} is part of the{' '}
-          <Link href="/" className="text-indigo-400 hover:text-indigo-300 underline">
-            Marabunta Labs
-          </Link>{' '}
-          challenge.{' '}
-          <Link href="/projects" className="text-indigo-400 hover:text-indigo-300 underline">
-            See all projects
-          </Link>
-          .
-        </p>
-        <SiteFooter />
       </div>
+      </div>
+      <SiteFooter />
     </main>
   );
 }

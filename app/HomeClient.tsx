@@ -4,10 +4,9 @@ import { useState, useTransition } from 'react';
 import { motion, Variants } from 'framer-motion';
 import { Hammer, ExternalLink, Mail, Bug, Globe, ArrowDown, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { FaXTwitter, FaGithub } from "react-icons/fa6";
-import { SiKofi } from "react-icons/si";
 import Link from 'next/link';
 import { subscribeToKit } from './actions/subscribe';
-import CookieSettingsButton from './components/CookieSettingsButton';
+import MainFooter from './components/MainFooter';
 import { projects, type Project } from './projects/data';
 
 // --- CONFIGURACIÓN DE DATOS ---
@@ -33,7 +32,6 @@ const content = {
       viewProject: 'Ver Proyecto',
       openProject: 'Abrir',
       demo: 'Demo',
-      allProjects: 'Ver todos los proyectos',
       moreTitle: 'Más apps en producción',
       projectsLink: 'Proyectos',
       manageCookies: 'Gestionar cookies',
@@ -100,7 +98,6 @@ const content = {
       viewProject: 'View Project',
       openProject: 'Open',
       demo: 'Demo',
-      allProjects: 'See all projects',
       moreTitle: 'More live apps',
       projectsLink: 'Projects',
       manageCookies: 'Manage cookies',
@@ -180,13 +177,11 @@ export default function Home() {
         href: 'https://x.com/marabunta_labs',
         label: 'X (Twitter)',
         icon: <FaXTwitter size={20} />,
-        iconFooter: <FaXTwitter size={18} />,
       },
       {
         href: 'https://github.com/marabunta-labs',
         label: 'GitHub',
         icon: <FaGithub size={20} />,
-        iconFooter: <FaGithub size={18} />,
       },
     ];
   const [lang, setLang] = useState<'es' | 'en'>('en'); 
@@ -474,113 +469,49 @@ export default function Home() {
         </motion.div>
       </div>
 
-      {/* --- SECCIÓN 3B: OTRAS APPS EN PRODUCCIÓN --- */}
-      <section className="bg-slate-900 pb-24">
-        <div className="max-w-6xl mx-auto px-6">
-            {extraProjects.length > 0 && (
-              <>
-                <h2 className="text-2xl font-bold text-white mb-6">{t.common.moreTitle}</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {extraProjects.map((project) => renderCard(project))}
-                </div>
-              </>
-            )}
-            <p className="mt-10 text-center">
-              <Link href="/projects" className="text-indigo-400 hover:text-indigo-300 font-medium underline">
-                {t.common.allProjects}
-              </Link>
-            </p>
-        </div>
-      </section>
+      {/* --- SECCIÓN 3B: OTRAS APPS EN PRODUCCIÓN (solo si hay proyectos fuera del reto) --- */}
+      {extraProjects.length > 0 && (
+        <section className="bg-slate-900 pb-24">
+          <div className="max-w-6xl mx-auto px-6">
+            <h2 className="text-2xl font-bold text-white mb-6">{t.common.moreTitle}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {extraProjects.map((project) => renderCard(project))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* --- SECCIÓN 4: FAQ --- */}
-      <section className="bg-slate-950 py-20 border-t border-slate-800">
+      <section className="bg-slate-950 py-12 border-t border-slate-800">
         <div className="max-w-3xl mx-auto px-6">
-            <h2 className="text-3xl font-bold text-white mb-10">{t.faq.title}</h2>
-            <div className="space-y-8">
+            <h2 className="text-2xl font-bold text-white mb-6">{t.faq.title}</h2>
+            <div className="divide-y divide-slate-800 border-y border-slate-800">
             {t.faq.items.map((item) => (
-                <div key={item.q}>
-                    <h3 className="text-lg font-bold text-white mb-2">{item.q}</h3>
-                    <p className="text-slate-400 leading-relaxed">{item.a}</p>
-                </div>
+                <details key={item.q} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-white [&::-webkit-details-marker]:hidden">
+                      <h3>{item.q}</h3>
+                      <span aria-hidden="true" className="text-slate-500 transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="mt-3 text-slate-400 leading-relaxed">{item.a}</p>
+                </details>
             ))}
             </div>
         </div>
       </section>
       
-      {/* FOOTER */}
-      <footer className="border-t border-slate-800 bg-slate-950 py-12 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-          
-          {/* COLUMNA 1 (IZQUIERDA): FIRMA Y COPYRIGHT */}
-          <div className="flex flex-col items-center md:items-start gap-2 order-2 md:order-1">
-            
-            {/* LÍNEA UNIFICADA: Texto + Botones */}
-            <div className="flex flex-wrap justify-center md:justify-start items-center gap-2 text-sm text-slate-400 font-mono">
-              <span>{t.common.footerBuildWith}</span>
-              
-              {/* BOTÓN 1: KO-FI (Estilo Azul/Cian) */}
-              <a 
-                href="https://ko-fi.com/marabunta"
-                target="_blank" 
-                rel="noopener noreferrer"
-                onClick={() => {
-                  if (typeof window.gtag === 'function') window.gtag('event', 'kofi_click', { project: 'marabunta-labs-web', link_url: 'https://ko-fi.com/marabunta' });
-                }}
-                className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:bg-sky-500/10 hover:text-sky-400 transition-all cursor-pointer"
-                title={t.common.footerKofiTooltip}
-              >
-                <SiKofi className="group-hover:animate-bounce-short" size={12} />
-                <span className="font-bold text-xs">{t.common.footerKofi}</span>
-              </a>
-
-              <span>by</span>
-
-              {/* BOTÓN 2: GITHUB USUARIO */}
-              <a 
-                  href="https://github.com/parodin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 hover:border-indigo-500/50 hover:bg-indigo-500/10 hover:text-indigo-400 transition-all cursor-pointer"
-              >
-                  <FaGithub size={12} />
-                  <span className="font-bold text-xs">@parodin</span>
-              </a>
-            </div>
-
-            {/* COPYRIGHT */}
-            <div className="text-sm text-slate-400 font-mono">
-              {t.common.footerCopyright}
-            </div>
-          </div>
-
-          {/* COLUMNA 2 (CENTRO): LEGALES */}
-          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400 font-medium order-1 md:order-2">
-            <Link href="/projects" className="text-slate-500 hover:text-slate-300 transition-colors">{t.common.projectsLink}</Link>
-            <Link href="/privacy" className="text-slate-500 hover:text-slate-300 transition-colors">{t.common.privacy}</Link>
-            <Link href="/terms" className="text-slate-500 hover:text-slate-300 transition-colors">{t.common.terms}</Link>
-            <CookieSettingsButton className="text-slate-500 hover:text-slate-300 transition-colors">{t.common.manageCookies}</CookieSettingsButton>
-            <a href="mailto:rodolerio@gmail.com" className="text-slate-500 hover:text-slate-300 transition-colors">{t.common.contact}</a>
-          </nav>
-
-          {/* COLUMNA 3 (DERECHA): REDES SOCIALES */}
-          <div className="flex justify-center md:justify-end gap-3 order-3">
-            {socialLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 bg-slate-900 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-slate-800 hover:border-slate-700"
-                aria-label={item.label}
-              >
-                {item.iconFooter}
-              </a>
-            ))}
-          </div>
-
-        </div>
-      </footer>
+      <MainFooter
+        labels={{
+          buildWith: t.common.footerBuildWith,
+          kofi: t.common.footerKofi,
+          kofiTooltip: t.common.footerKofiTooltip,
+          copyright: t.common.footerCopyright,
+          projects: t.common.projectsLink,
+          privacy: t.common.privacy,
+          terms: t.common.terms,
+          manageCookies: t.common.manageCookies,
+          contact: t.common.contact,
+        }}
+      />
     </main>
   );
 }
