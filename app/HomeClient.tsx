@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from 'react';
 import { motion, Variants } from 'framer-motion';
-import { ExternalLink, Mail, Bug, Globe, ArrowDown, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowRight, Mail, Bug, Globe, ArrowDown, CheckCircle, AlertCircle, Loader2, Sparkles } from 'lucide-react';
 import { FaXTwitter, FaGithub } from "react-icons/fa6";
 import Link from 'next/link';
 import { subscribeToKit } from './actions/subscribe';
 import MainFooter from './components/MainFooter';
-import { projects, type Project } from './projects/data';
+import { projectsNewestFirst, type Project } from './projects/data';
 
 // --- CONFIGURACIÓN DE DATOS ---
 const content = {
@@ -29,10 +29,13 @@ const content = {
     common: {
       statusLaunched: 'Lanzado',
       viewProject: 'Ver Proyecto',
-      openProject: 'Abrir',
-      demo: 'Demo',
-      moreTitle: 'Más proyectos publicados',
-      challengeTitle: 'Reto completado en 2026: 12 proyectos en 12 meses',
+      projectsTitle: 'Todos los proyectos',
+      projectsSubtitle: 'Los más recientes primero.',
+      challengeBadge: 'Reto completado · 2026',
+      challengeTitle: '12 proyectos.',
+      challengeHighlight: '12 meses.',
+      challengeDescription: 'Un año construyendo en público, una idea cada mes.',
+      challengeMonth: 'Reto 2026',
       projectsLink: 'Proyectos',
       manageCookies: 'Gestionar cookies',
       footerKofi: 'Café',
@@ -92,10 +95,13 @@ const content = {
     common: {
       statusLaunched: 'Launched',
       viewProject: 'View Project',
-      openProject: 'Open',
-      demo: 'Demo',
-      moreTitle: 'More published projects',
-      challengeTitle: 'Completed in 2026: 12 projects in 12 months',
+      projectsTitle: 'All projects',
+      projectsSubtitle: 'Newest first.',
+      challengeBadge: 'Challenge completed · 2026',
+      challengeTitle: '12 projects.',
+      challengeHighlight: '12 months.',
+      challengeDescription: 'A year of building in public, one idea each month.',
+      challengeMonth: '2026 challenge',
       projectsLink: 'Projects',
       manageCookies: 'Manage cookies',
       footerKofi: 'Coffee',
@@ -138,11 +144,6 @@ const content = {
     },
   }
 };
-
-const challengeProjects = projects
-  .filter((p) => p.month !== undefined)
-  .sort((a, b) => (a.month as number) - (b.month as number));
-const extraProjects = projects.filter((p) => p.month === undefined);
 
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 60 },
@@ -209,13 +210,17 @@ export default function Home() {
     <motion.div 
         key={project.slug} 
         variants={fadeInUp}
-        className="relative border rounded-xl p-6 transition-all duration-300 flex flex-col justify-between bg-slate-950 border-slate-800 hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/10 group transform hover:-translate-y-1"
+        className="relative group"
     >
-    <div>
+    <Link
+      href={`/projects/${project.slug}`}
+      className="h-full border rounded-xl p-6 transition-all duration-300 flex flex-col justify-between bg-slate-950 border-slate-800 hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/10 group-hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+    >
+      <div>
         <div className="flex justify-between items-start mb-4">
         {monthLabel ? (
           <span className="text-xs font-mono text-slate-500 uppercase tracking-wider bg-slate-900 border border-slate-800 px-2 py-1 rounded">
-              {monthLabel}
+              {t.common.challengeMonth} · {monthLabel}
           </span>
         ) : <span />}
         <div className="bg-emerald-500/10 text-emerald-400 text-xs px-2 py-1 rounded border border-emerald-500/20 flex items-center gap-1">
@@ -224,52 +229,17 @@ export default function Home() {
         </div>
         
         <h3 className="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">
-        <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+        {project.name}
         </h3>
         <p className="text-slate-400 text-sm mb-6 min-h-[40px]">
         {project.card[lang]}
         </p>
     </div>
 
-    <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2">
-      <Link
-      href={`/projects/${project.slug}`}
-      className="inline-flex items-center text-sm font-medium text-white hover:text-indigo-400 transition-colors"
-      >
-      {t.common.viewProject}
-      </Link>
-      {project.live && <a
-      href={project.live.url} 
-      target="_blank" 
-      rel="noopener noreferrer"
-      aria-label={`${t.common.openProject} ${project.name}`}
-      className="inline-flex items-center text-sm font-medium text-slate-400 hover:text-indigo-400 transition-colors"
-      >
-      {t.common.openProject} <ExternalLink size={14} className="ml-1" />
-      </a>}
-      {project.extra?.map((link) => (
-        <a 
-        key={link.url}
-        href={link.url} 
-        target="_blank" 
-        rel="noopener noreferrer"
-        aria-label={`${link.label} ${project.name}`}
-        className="inline-flex items-center text-sm font-medium text-slate-400 hover:text-indigo-400 transition-colors"
-        >
-        {link.label} <ExternalLink size={14} className="ml-1" />
-        </a>
-      ))}
-      {project.github && (
-        <a 
-        href={project.github} 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="inline-flex items-center text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors"
-        >
-        <FaGithub size={14} className="mr-1" /> GitHub
-        </a>
-      )}
-    </div>
+    <span className="inline-flex items-center text-sm font-medium text-indigo-400 group-hover:text-indigo-300 transition-colors">
+      {t.common.viewProject} <ArrowRight size={14} className="ml-1" />
+    </span>
+    </Link>
     </motion.div>
   );
 
@@ -428,33 +398,37 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* --- SECCIÓN 3: GRID DE PROYECTOS (CON ANIMACIÓN STAGGERED) --- */}
-      <div className="bg-slate-900 pb-12">
-        <motion.div 
+      <section className="bg-slate-900 pb-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="relative overflow-hidden rounded-3xl border border-indigo-400/30 bg-gradient-to-br from-indigo-950 via-slate-950 to-cyan-950 p-8 md:p-12 mb-16 shadow-xl shadow-indigo-950/30">
+            <div aria-hidden="true" className="absolute -right-10 -top-20 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
+            <div className="relative">
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-sm font-bold text-indigo-200">
+                <Sparkles size={16} /> {t.common.challengeBadge}
+              </span>
+              <h2 className="mt-5 text-4xl md:text-6xl font-black tracking-tight text-white">
+                {t.common.challengeTitle}{' '}
+                <span className="text-indigo-300">{t.common.challengeHighlight}</span>
+              </h2>
+              <p className="mt-4 text-lg text-slate-300">{t.common.challengeDescription}</p>
+            </div>
+          </div>
+
+          <h2 className="text-3xl font-bold text-white mb-2">{t.common.projectsTitle}</h2>
+          <p className="text-slate-400 mb-8">{t.common.projectsSubtitle}</p>
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="max-w-6xl mx-auto px-6"
-        >
-            <h2 className="text-2xl font-bold text-white mb-6">{t.common.challengeTitle}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {challengeProjects.map((project) => renderCard(project, t.common.months[project.month as number]))}
-            </div>
-        </motion.div>
-      </div>
-
-      {/* --- SECCIÓN 3B: OTRAS APPS EN PRODUCCIÓN (solo si hay proyectos fuera del reto) --- */}
-      {extraProjects.length > 0 && (
-        <section className="bg-slate-900 pb-24">
-          <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-2xl font-bold text-white mb-6">{t.common.moreTitle}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {extraProjects.map((project) => renderCard(project))}
-            </div>
-          </div>
-        </section>
-      )}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {projectsNewestFirst.map((project) =>
+              renderCard(project, project.month === undefined ? undefined : t.common.months[project.month])
+            )}
+          </motion.div>
+        </div>
+      </section>
 
       {/* --- SECCIÓN 4: FAQ --- */}
       <section className="bg-slate-950 py-12 border-t border-slate-800">

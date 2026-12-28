@@ -5,7 +5,7 @@ import { pageMetadata } from '../lib/metadata';
 import JsonLd from '../components/JsonLd';
 import SiteFooter from '../components/SiteFooter';
 import Breadcrumbs, { breadcrumbJsonLd, type Crumb } from '../components/Breadcrumbs';
-import { projects, SITE_URL } from './data';
+import { projectsNewestFirst, SITE_URL } from './data';
 
 const description =
   'Explore Marabunta Labs projects: VS Code extensions, a Python CLI, web apps, games and a Telegram bot.';
@@ -41,7 +41,7 @@ export default function ProjectsPage() {
         isPartOf: { '@type': 'WebSite', url: SITE_URL, name: 'Marabunta Labs' },
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: projects.map((p, i) => ({
+          itemListElement: projectsNewestFirst.map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
             url: `${SITE_URL}/projects/${p.slug}`,
@@ -63,11 +63,11 @@ export default function ProjectsPage() {
           Marabunta Labs projects
         </h1>
         <p className="text-lg text-slate-400 leading-relaxed max-w-3xl mb-12">
-          Marabunta Labs is a personal experimentation lab. Explore {projects.length} tools, apps,
+          Marabunta Labs is a personal experimentation lab. Explore {projectsNewestFirst.length} tools, apps,
           games and more, including the 12 projects from the completed 2026 challenge.
         </p>
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((p) => (
+          {projectsNewestFirst.map((p) => (
             <li key={p.slug}>
               <Link
                 href={`/projects/${p.slug}`}

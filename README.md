@@ -9,6 +9,8 @@ This repository contains the source code for the **Marabunta Labs Landing Page**
 
 It handles the newsletter subscription (Kit integration), project showcase, and serves as the main entry point for the Marabunta ecosystem.
 
+Projects are defined in `app/projects/data.ts`. Set each project's `sortDate` to its publication date (`YYYY-MM-DD`); the home page and project catalogue show the newest first. Historical dates without a recorded launch date use the earliest available project date for ordering.
+
 ## ⚡ Tech Stack
 
 - **Framework:** [Next.js 14](https://nextjs.org/) (App Router)

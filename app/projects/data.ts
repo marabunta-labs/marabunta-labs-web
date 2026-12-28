@@ -27,6 +27,8 @@ export interface Project {
   headline: string;
   /** Position in the 12-month challenge (0 = January). Absent for extra projects. */
   month?: number;
+  /** Date used to order the catalogue, newest first (YYYY-MM-DD). */
+  sortDate: string;
   kind: ProjectKind;
   /** Short card description for the home page. */
   card: { en: string; es: string };
@@ -57,6 +59,7 @@ export const BRAND = 'Marabunta Labs';
 export const projects: Project[] = [
   {
     slug: 'cdk-stackmap',
+    sortDate: '2026-01-31',
     name: 'CDK Stack Map',
     headline: 'Visualize AWS CDK in VS Code',
     month: 0,
@@ -93,6 +96,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'file-scout',
+    sortDate: '2026-03-01',
     name: 'File Scout',
     headline: 'Smart File Search for VS Code',
     month: 1,
@@ -129,6 +133,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'movie-ascii',
+    sortDate: '2026-03-28',
     name: 'Movie to ASCII',
     headline: 'Play Videos as ASCII Art',
     month: 2,
@@ -164,6 +169,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tc-ninja',
+    sortDate: '2026-04-26',
     name: 'T&C Ninja',
     headline: 'Terms and Conditions Chatbot',
     month: 3,
@@ -198,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'teaserflix',
+    sortDate: '2026-05-29',
     name: 'TeaserFlix',
     headline: 'Discover Movies by Trailer',
     month: 4,
@@ -234,6 +241,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'safe-qr-scanner',
+    sortDate: '2026-06-25',
     name: 'Safe QR Scanner',
     headline: 'Scan QR Codes Safely',
     month: 5,
@@ -265,6 +273,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'typotris',
+    sortDate: '2026-08-04',
     name: 'Typotris',
     headline: 'Tetris That Spells Your Text',
     month: 6,
@@ -300,6 +309,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'platoplan',
+    sortDate: '2026-09-09',
     name: 'PlatoPlan',
     headline: 'Meal Planner & Shopping Lists',
     month: 7,
@@ -334,6 +344,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'cumpleping',
+    sortDate: '2026-09-30',
     name: 'CumplePing',
     headline: 'Telegram Birthday Reminder Bot',
     month: 8,
@@ -370,6 +381,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'face-brawl',
+    sortDate: '2026-10-22',
     name: 'Face Brawl',
     headline: 'Pixel-Art Fighting Game',
     month: 9,
@@ -404,6 +416,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'poyo',
+    sortDate: '2026-11-26',
     name: 'Poyo',
     headline: 'Map of Benches and Seats',
     month: 10,
@@ -437,6 +450,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'control-panel',
+    sortDate: '2026-12-07',
     name: 'Control Panel',
     headline: 'Mission Control for Marabunta Labs',
     month: 11,
@@ -455,6 +469,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'lavatype',
+    sortDate: '2026-11-30',
     name: 'Lavatype',
     headline: 'Messages in Lava Lamps',
     kind: 'web',
@@ -474,6 +489,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'puntitos',
+    sortDate: '2026-11-26',
     name: 'Puntitos',
     headline: 'Connect-the-Dots Puzzle Creator',
     kind: 'web',
@@ -493,6 +509,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'json-lens',
+    sortDate: '2026-11-23',
     name: 'JSON Lens',
     headline: 'Validate and Compare JSON in VS Code',
     kind: 'extension',
@@ -512,6 +529,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sql-dbmap',
+    sortDate: '2026-11-23',
     name: 'SQL DBMap',
     headline: 'Database Diagrams in VS Code',
     kind: 'extension',
@@ -531,6 +549,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'poke-runner',
+    sortDate: '2026-11-30',
     name: 'Poké Runner',
     headline: 'An Offline Runner Game',
     kind: 'web',
@@ -551,6 +570,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'destinos-docentes',
+    sortDate: '2026-11-25',
     name: 'Destinos Docentes',
     headline: 'Find Schools Across Spain',
     kind: 'web',
@@ -569,6 +589,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'parle-et-joue',
+    sortDate: '2026-11-29',
     name: 'Parle et joue',
     headline: 'French Classroom Voice Games',
     kind: 'web',
@@ -586,6 +607,10 @@ export const projects: Project[] = [
     schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web', inLanguage: ['fr'] },
   },
 ];
+
+export const projectsNewestFirst = [...projects].sort((a, b) =>
+  b.sortDate.localeCompare(a.sortDate) || a.name.localeCompare(b.name),
+);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
