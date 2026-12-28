@@ -2,6 +2,8 @@
 // Copy is written from each project's README.
 
 export type ProjectKind = 'web' | 'extension' | 'cli' | 'bot';
+export type ProjectPlatform = 'web' | 'mobile' | 'vscode' | 'browser-extension' | 'cli' | 'bot';
+export type ProjectTopic = 'development' | 'cloud' | 'productivity' | 'utilities' | 'film' | 'creativity' | 'ai' | 'legal' | 'security' | 'games' | 'food' | 'maps' | 'community' | 'education' | 'languages' | 'data';
 
 export interface ProjectLink {
   label: string;
@@ -30,6 +32,8 @@ export interface Project {
   /** Date used to order the catalogue, newest first (YYYY-MM-DD). */
   sortDate: string;
   kind: ProjectKind;
+  platforms: ProjectPlatform[];
+  topics: ProjectTopic[];
   /** Short card description for the home page. */
   card: { en: string; es: string };
   /** One-line value proposition (meta description base and page subtitle). */
@@ -59,6 +63,8 @@ export const BRAND = 'Marabunta Labs';
 export const projects: Project[] = [
   {
     slug: 'cdk-stackmap',
+    platforms: ['vscode'],
+    topics: ['development', 'cloud'],
     sortDate: '2026-01-31',
     name: 'CDK Stack Map',
     headline: 'Visualize AWS CDK in VS Code',
@@ -96,6 +102,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'file-scout',
+    platforms: ['vscode'],
+    topics: ['development', 'productivity'],
     sortDate: '2026-03-01',
     name: 'File Scout',
     headline: 'Smart File Search for VS Code',
@@ -133,6 +141,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'movie-ascii',
+    platforms: ['cli'],
+    topics: ['film', 'development', 'creativity'],
     sortDate: '2026-03-28',
     name: 'Movie to ASCII',
     headline: 'Play Videos as ASCII Art',
@@ -169,6 +179,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'tc-ninja',
+    platforms: ['web'],
+    topics: ['ai', 'legal'],
     sortDate: '2026-04-26',
     name: 'T&C Ninja',
     headline: 'Terms and Conditions Chatbot',
@@ -204,6 +216,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'teaserflix',
+    platforms: ['web'],
+    topics: ['film'],
     sortDate: '2026-05-29',
     name: 'TeaserFlix',
     headline: 'Discover Movies by Trailer',
@@ -241,6 +255,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'safe-qr-scanner',
+    platforms: ['web'],
+    topics: ['security', 'utilities'],
     sortDate: '2026-06-25',
     name: 'Safe QR Scanner',
     headline: 'Scan QR Codes Safely',
@@ -273,6 +289,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'typotris',
+    platforms: ['web'],
+    topics: ['games', 'creativity'],
     sortDate: '2026-08-04',
     name: 'Typotris',
     headline: 'Tetris That Spells Your Text',
@@ -309,6 +327,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'platoplan',
+    platforms: ['web', 'mobile'],
+    topics: ['food', 'productivity'],
     sortDate: '2026-09-09',
     name: 'PlatoPlan',
     headline: 'Meal Planner & Shopping Lists',
@@ -344,6 +364,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'cumpleping',
+    platforms: ['bot'],
+    topics: ['productivity'],
     sortDate: '2026-09-30',
     name: 'CumplePing',
     headline: 'Telegram Birthday Reminder Bot',
@@ -381,6 +403,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'face-brawl',
+    platforms: ['web'],
+    topics: ['games'],
     sortDate: '2026-10-22',
     name: 'Face Brawl',
     headline: 'Pixel-Art Fighting Game',
@@ -416,6 +440,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'poyo',
+    platforms: ['web'],
+    topics: ['maps', 'community'],
     sortDate: '2026-11-26',
     name: 'Poyo',
     headline: 'Map of Benches and Seats',
@@ -450,6 +476,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'control-panel',
+    platforms: ['web'],
+    topics: ['development', 'productivity'],
     sortDate: '2026-12-07',
     name: 'Control Panel',
     headline: 'Mission Control for Marabunta Labs',
@@ -469,6 +497,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'lavatype',
+    platforms: ['web'],
+    topics: ['creativity'],
     sortDate: '2026-11-30',
     name: 'Lavatype',
     headline: 'Messages in Lava Lamps',
@@ -489,6 +519,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'puntitos',
+    platforms: ['web'],
+    topics: ['creativity', 'education'],
     sortDate: '2026-11-26',
     name: 'Puntitos',
     headline: 'Connect-the-Dots Puzzle Creator',
@@ -509,6 +541,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'json-lens',
+    platforms: ['vscode'],
+    topics: ['development', 'utilities'],
     sortDate: '2026-11-23',
     name: 'JSON Lens',
     headline: 'Validate and Compare JSON in VS Code',
@@ -529,6 +563,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'sql-dbmap',
+    platforms: ['vscode'],
+    topics: ['development', 'data'],
     sortDate: '2026-11-23',
     name: 'SQL DBMap',
     headline: 'Database Diagrams in VS Code',
@@ -549,6 +585,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'poke-runner',
+    platforms: ['web', 'browser-extension'],
+    topics: ['games'],
     sortDate: '2026-11-30',
     name: 'Poké Runner',
     headline: 'An Offline Runner Game',
@@ -570,6 +608,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'destinos-docentes',
+    platforms: ['web'],
+    topics: ['maps', 'education'],
     sortDate: '2026-11-25',
     name: 'Destinos Docentes',
     headline: 'Find Schools Across Spain',
@@ -589,6 +629,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'parle-et-joue',
+    platforms: ['web'],
+    topics: ['games', 'education', 'languages', 'ai'],
     sortDate: '2026-11-29',
     name: 'Parle et joue',
     headline: 'French Classroom Voice Games',
