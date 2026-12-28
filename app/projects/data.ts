@@ -175,7 +175,7 @@ export const projects: Project[] = [
       'MIT licensed',
     ],
     live: { label: 'Install from PyPI', url: 'https://pypi.org/project/movie-ascii/' },
-    extra: [{ label: 'Try the Streamlit demo', url: 'https://movie-ascii.streamlit.app' }],
+    extra: [{ label: 'Try the live demo', url: 'https://movie-ascii.vercel.app' }],
     github: 'https://github.com/marabunta-labs/movie-ascii',
     media: { src: '/media/movie-ascii.mp4', poster: '/media/movie-ascii.jpg', width: 400, height: 204, loop: true, x: 'https://x.com/marabunta_labs/status/2037995393808535598' },
     schema: {
