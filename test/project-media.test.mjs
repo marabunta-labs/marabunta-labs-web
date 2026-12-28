@@ -17,3 +17,14 @@ test('every project has visual media backed by local files', () => {
     if (project.screenshot) assert.ok(project.screenshot.alt && project.screenshot.caption, project.slug);
   }
 });
+
+test('Lavatype uses the looping HELLO animation', () => {
+  const lavatype = projects.find((project) => project.slug === 'lavatype');
+  assert.equal(lavatype?.media?.src, '/media/lavatype-hello.mp4');
+  assert.equal(lavatype.media.loop, true);
+  assert.ok(lavatype.media.poster);
+});
+
+test('Parle et joue is not in the project catalogue', () => {
+  assert.equal(projects.some((project) => project.slug === 'parle-et-joue'), false);
+});

@@ -23,7 +23,6 @@
 - [SQL DBMap](https://marabunta-labs.vercel.app/projects/sql-dbmap): Generate interactive database diagrams from SQL files.
 - [Poké Runner](https://marabunta-labs.vercel.app/projects/poke-runner): An unofficial browser and offline runner game.
 - [Destinos Docentes](https://marabunta-labs.vercel.app/projects/destinos-docentes): Explore schools in Spain and compare routes.
-- [Parle et joue](https://marabunta-labs.vercel.app/projects/parle-et-joue): Voice-controlled games for French classes.
 
 ## Optional
 - [Privacy and Cookie Policy](https://marabunta-labs.vercel.app/privacy): Privacy and cookie policy of Marabunta Labs: newsletter emails handled by Kit, cookie-free Vercel Web Analytics, and Google Analytics 4 only with your consent.

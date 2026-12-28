@@ -522,7 +522,7 @@ export const projects: Project[] = [
       'Choose lamp shapes, typefaces and colours, then export the animation as a looping GIF.',
     ],
     highlights: ['Simulated wax', 'Custom lamp shapes and colours', 'GIF export'],
-    screenshot: { src: '/media/lavatype-screenshot.jpg', alt: 'Lavatype showing four lava lamps and controls for a custom message', caption: 'A message animated in four lava lamps.' },
+    media: { src: '/media/lavatype-hello.mp4', poster: '/media/lavatype-hello.jpg', width: 682, height: 188, loop: true, caption: 'HELLO! in lava lamps, generated with Lavatype.' },
     live: { label: 'Open Lavatype', url: 'https://lavalamp-typo.vercel.app' },
     github: 'https://github.com/marabunta-labs/lavalamp-typo',
     schema: { type: 'WebApplication', category: 'MultimediaApplication', operatingSystem: 'Web', inLanguage: ['en', 'es'] },
@@ -641,28 +641,6 @@ export const projects: Project[] = [
     screenshot: { src: '/media/destinos-docentes-screenshot.jpg', alt: 'Destinos Docentes map showing groups of schools across Spain', caption: 'Explore schools on the map. Map data © OpenStreetMap contributors.' },
     live: { label: 'Open Destinos Docentes', url: 'https://destinos-docentes.vercel.app' },
     schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web', inLanguage: ['es'] },
-  },
-  {
-    slug: 'parle-et-joue',
-    platforms: ['web'],
-    topics: ['games', 'education', 'languages', 'ai'],
-    sortDate: '2026-11-29',
-    name: 'Parle et joue',
-    headline: 'French Classroom Voice Games',
-    kind: 'web',
-    card: {
-      en: 'Voice-controlled games for French classes.',
-      es: 'Juegos de voz para clases de francés.',
-    },
-    summary: 'A classroom game where students speak French and the game responds to their words.',
-    body: [
-      'Parle et joue is designed for French classes: students speak, the browser transcribes their words and the game reacts.',
-      'Activities cover characters, directions and clothing, with a projector mode for the classroom.',
-    ],
-    highlights: ['Voice-controlled activities', 'French vocabulary practice', 'Classroom projector mode'],
-    screenshot: { src: '/media/parle-et-joue-screenshot.jpg', alt: 'Parle et joue changes a character after a French sentence describing blond hair and a red shirt', caption: 'The character changes to match a French description.' },
-    live: { label: 'Open Parle et joue', url: 'https://frances-voz.vercel.app' },
-    schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web', inLanguage: ['fr'] },
   },
 ];
 
