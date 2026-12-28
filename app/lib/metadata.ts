@@ -6,7 +6,7 @@ const OG_IMAGE = {
   url: '/opengraph-image.png',
   width: 1200,
   height: 630,
-  alt: 'Marabunta Labs: 12 projects in 12 months, a new tech product every 30 days',
+  alt: 'Marabunta Labs: a personal lab creating tools, apps and games',
 };
 
 export function pageMetadata({

@@ -1,5 +1,5 @@
 // Single source of truth for the published Marabunta Labs projects.
-// Copy is written from each project's README. Only the projects of the 2026 challenge (one per month) are listed.
+// Copy is written from each project's README.
 
 export type ProjectKind = 'web' | 'extension' | 'cli' | 'bot';
 
@@ -38,7 +38,7 @@ export interface Project {
   body: string[];
   highlights: string[];
   /** Main place to use the project. */
-  live: ProjectLink;
+  live?: ProjectLink;
   /** Extra links (demo, package registry...). */
   extra?: ProjectLink[];
   github?: string;
@@ -434,6 +434,156 @@ export const projects: Project[] = [
       category: 'MapApplication',
       operatingSystem: 'Web',
     },
+  },
+  {
+    slug: 'control-panel',
+    name: 'Control Panel',
+    headline: 'Mission Control for Marabunta Labs',
+    month: 11,
+    kind: 'web',
+    card: {
+      en: 'A private dashboard for Marabunta Labs projects.',
+      es: 'Un panel privado para los proyectos de Marabunta Labs.',
+    },
+    summary: 'A private dashboard bringing together the status, analytics and history of Marabunta Labs projects.',
+    body: [
+      'Control Panel brings project health, development activity and analytics together in one private dashboard.',
+      'It was the December project and completed the 2026 challenge.',
+    ],
+    highlights: ['Project health and alerts', 'Development activity and analytics', 'Private access'],
+    schema: { type: 'WebApplication', category: 'DeveloperApplication', operatingSystem: 'Web' },
+  },
+  {
+    slug: 'lavatype',
+    name: 'Lavatype',
+    headline: 'Messages in Lava Lamps',
+    kind: 'web',
+    card: {
+      en: 'Write messages with letters made of animated lava lamp wax.',
+      es: 'Escribe mensajes con letras de cera animada en lámparas de lava.',
+    },
+    summary: 'Create messages with animated letters made from simulated lava lamp wax.',
+    body: [
+      'Lavatype turns a message into animated letters of simulated wax rising and falling inside lava lamps.',
+      'Choose lamp shapes, typefaces and colours, then export the animation as a looping GIF.',
+    ],
+    highlights: ['Simulated wax', 'Custom lamp shapes and colours', 'GIF export'],
+    live: { label: 'Open Lavatype', url: 'https://lavalamp-typo.vercel.app' },
+    github: 'https://github.com/marabunta-labs/lavalamp-typo',
+    schema: { type: 'WebApplication', category: 'MultimediaApplication', operatingSystem: 'Web', inLanguage: ['en', 'es'] },
+  },
+  {
+    slug: 'puntitos',
+    name: 'Puntitos',
+    headline: 'Connect-the-Dots Puzzle Creator',
+    kind: 'web',
+    card: {
+      en: 'Turn drawings into printable connect-the-dots puzzles.',
+      es: 'Convierte dibujos en pasatiempos de unir puntos para imprimir.',
+    },
+    summary: 'Turn drawings and photos into editable, printable connect-the-dots puzzles in your browser.',
+    body: [
+      'Puntitos converts an image into a connect-the-dots puzzle. Choose which parts become dots, which remain drawn and which to ignore.',
+      'Edit the points and labels, then export a printable PDF, PNG or SVG. Images stay in your browser.',
+    ],
+    highlights: ['Adjustable difficulty', 'Point and label editor', 'PDF, PNG and SVG export'],
+    live: { label: 'Open Puntitos', url: 'https://puntitos-puce.vercel.app' },
+    github: 'https://github.com/marabunta-labs/puntitos',
+    schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web' },
+  },
+  {
+    slug: 'json-lens',
+    name: 'JSON Lens',
+    headline: 'Validate and Compare JSON in VS Code',
+    kind: 'extension',
+    card: {
+      en: 'Validate, format and compare JSON with clear errors.',
+      es: 'Valida, formatea y compara JSON con errores claros.',
+    },
+    summary: 'A VS Code extension to validate, format, sort and compare JSON with detailed error messages.',
+    body: [
+      'JSON Lens validates and formats JSON in the editor and offers a panel to compare two documents by value.',
+      'It also sorts keys, flags duplicate keys and reports errors with their line and column.',
+    ],
+    highlights: ['Validation and formatting', 'Value-based comparison', 'Duplicate key warnings'],
+    live: { label: 'Install from the VS Code Marketplace', url: 'https://marketplace.visualstudio.com/items?itemName=Marabunta.json-lens' },
+    github: 'https://github.com/marabunta-labs/json-lens',
+    schema: { type: 'SoftwareApplication', category: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux' },
+  },
+  {
+    slug: 'sql-dbmap',
+    name: 'SQL DBMap',
+    headline: 'Database Diagrams in VS Code',
+    kind: 'extension',
+    card: {
+      en: 'Generate interactive database diagrams from SQL files.',
+      es: 'Genera diagramas interactivos de bases de datos a partir de archivos SQL.',
+    },
+    summary: 'A VS Code extension that generates interactive entity-relationship diagrams from SQL files.',
+    body: [
+      'SQL DBMap reads SQL table definitions and displays their columns and relationships in an interactive diagram.',
+      'It supports PostgreSQL, MySQL and MariaDB, SQL Server and Oracle, with filters and export options.',
+    ],
+    highlights: ['Interactive ER diagrams', 'Schema filters and search', 'PNG, SVG, Mermaid and JSON export'],
+    live: { label: 'Install from the VS Code Marketplace', url: 'https://marketplace.visualstudio.com/items?itemName=Marabunta.sql-dbmap' },
+    github: 'https://github.com/marabunta-labs/sql-dbmap',
+    schema: { type: 'SoftwareApplication', category: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux' },
+  },
+  {
+    slug: 'poke-runner',
+    name: 'Poké Runner',
+    headline: 'An Offline Runner Game',
+    kind: 'web',
+    card: {
+      en: 'An unofficial runner game for the browser and offline Chrome extension.',
+      es: 'Un juego de carreras no oficial para el navegador y como extensión sin conexión.',
+    },
+    summary: 'An unofficial fan-made runner game playable in the browser or as an offline Chromium extension.',
+    body: [
+      'Poké Runner is an unofficial fan-made runner game inspired by the offline dinosaur game. Play online or install the extension to play when your connection is lost.',
+      'The game includes free and story modes, character choices and several backgrounds.',
+    ],
+    highlights: ['Play online or offline', 'Free and story modes', 'Unofficial fan project'],
+    live: { label: 'Play Poké Runner', url: 'https://marabunta-labs.github.io/poke-runner/' },
+    extra: [{ label: 'Download extension', url: 'https://github.com/marabunta-labs/poke-runner/releases/latest' }],
+    github: 'https://github.com/marabunta-labs/poke-runner',
+    schema: { type: 'WebApplication', category: 'GameApplication', operatingSystem: 'Web' },
+  },
+  {
+    slug: 'destinos-docentes',
+    name: 'Destinos Docentes',
+    headline: 'Find Schools Across Spain',
+    kind: 'web',
+    card: {
+      en: 'Explore schools in Spain, compare routes and save a list.',
+      es: 'Explora centros educativos de España, compara rutas y guarda tu lista.',
+    },
+    summary: 'A free tool for teachers to explore schools in Spain, compare routes and save lists.',
+    body: [
+      'Destinos Docentes helps teachers explore schools across Spain on a map and compare distances and journey times.',
+      'Save a list of schools and read anonymous reviews from other teachers.',
+    ],
+    highlights: ['School map and filters', 'Driving and walking routes', 'Saved lists and reviews'],
+    live: { label: 'Open Destinos Docentes', url: 'https://destinos-docentes.vercel.app' },
+    schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web', inLanguage: ['es'] },
+  },
+  {
+    slug: 'parle-et-joue',
+    name: 'Parle et joue',
+    headline: 'French Classroom Voice Games',
+    kind: 'web',
+    card: {
+      en: 'Voice-controlled games for French classes.',
+      es: 'Juegos de voz para clases de francés.',
+    },
+    summary: 'A classroom game where students speak French and the game responds to their words.',
+    body: [
+      'Parle et joue is designed for French classes: students speak, the browser transcribes their words and the game reacts.',
+      'Activities cover characters, directions and clothing, with a projector mode for the classroom.',
+    ],
+    highlights: ['Voice-controlled activities', 'French vocabulary practice', 'Classroom projector mode'],
+    live: { label: 'Open Parle et joue', url: 'https://frances-voz.vercel.app' },
+    schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web', inLanguage: ['fr'] },
   },
 ];
 

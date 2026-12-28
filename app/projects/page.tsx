@@ -8,7 +8,7 @@ import Breadcrumbs, { breadcrumbJsonLd, type Crumb } from '../components/Breadcr
 import { projects, SITE_URL } from './data';
 
 const description =
-  'Every project from the Marabunta Labs challenge: VS Code extensions, a Python CLI, web apps, games and a Telegram bot, each with a live link and details.';
+  'Explore Marabunta Labs projects: VS Code extensions, a Python CLI, web apps, games and a Telegram bot.';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Projects: Extensions, Apps and Games',
@@ -63,9 +63,8 @@ export default function ProjectsPage() {
           Marabunta Labs projects
         </h1>
         <p className="text-lg text-slate-400 leading-relaxed max-w-3xl mb-12">
-          Marabunta Labs is a personal challenge to build and ship a tech product every 30 days, in
-          public. These are the projects that are live today: {projects.length} tools, apps, games and
-          a bot. Open any of them for what it does, how it works and where to use it.
+          Marabunta Labs is a personal experimentation lab. Explore {projects.length} tools, apps,
+          games and more, including the 12 projects from the completed 2026 challenge.
         </p>
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p) => (

@@ -47,14 +47,16 @@ export default async function ProjectPage({ params }: Props) {
         '@type': project.schema.type,
         '@id': `${SITE_URL}${path}#app`,
         name: project.name,
-        url: project.live.url,
+        ...(project.live && { url: project.live.url }),
         mainEntityOfPage: `${SITE_URL}${path}`,
         description: projectDescription(project),
         applicationCategory: project.schema.category,
         operatingSystem: project.schema.operatingSystem,
         ...(project.schema.inLanguage && { inLanguage: project.schema.inLanguage }),
-        isAccessibleForFree: true,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        ...(project.live && {
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        }),
         ...(project.github && { codeRepository: project.github }),
         publisher: organization,
         author: organization,
@@ -79,14 +81,14 @@ export default async function ProjectPage({ params }: Props) {
         <p className="text-lg text-slate-400 leading-relaxed mb-8">{project.summary}</p>
 
         <div className="flex flex-wrap gap-3 mb-12">
-          <a
+          {project.live && <a
             href={project.live.url}
             target="_blank"
             rel="noopener noreferrer"
             className={`${button} bg-indigo-600 hover:bg-indigo-500 text-white`}
           >
             {project.live.label} <ExternalLink size={16} aria-hidden="true" />
-          </a>
+          </a>}
           {project.extra?.map((link) => (
             <a
               key={link.url}

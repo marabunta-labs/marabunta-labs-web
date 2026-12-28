@@ -5,7 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.0-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 
-This repository contains the source code for the **Marabunta Labs Landing Page**, the central hub for the "12 Projects in 12 Months" challenge.
+This repository contains the source code for the **Marabunta Labs Landing Page**, the central hub for its projects, including the completed 2026 "12 Projects in 12 Months" challenge.
 
 It handles the newsletter subscription (Kit integration), project showcase, and serves as the main entry point for the Marabunta ecosystem.
 
@@ -75,4 +75,4 @@ The project is deployed on Vercel. Any push to the main branch will trigger a pr
 git push origin main
 ```
 ## 📄 License
-This project is part of the Marabunta Labs challenge. Copyright © 2026 Marabunta Labs.
+Copyright © 2026 Marabunta Labs.

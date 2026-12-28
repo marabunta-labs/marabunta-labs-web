@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { motion, Variants } from 'framer-motion';
-import { Hammer, ExternalLink, Mail, Bug, Globe, ArrowDown, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { ExternalLink, Mail, Bug, Globe, ArrowDown, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { FaXTwitter, FaGithub } from "react-icons/fa6";
 import Link from 'next/link';
 import { subscribeToKit } from './actions/subscribe';
@@ -18,21 +18,21 @@ const content = {
       description: 'Marabunta es un ejército de hormigas migratorias que no construye nidos permanentes, sino que avanza arrasando con todo. Este es mi laboratorio de experimentación personal: un avance imparable para lanzar productos sin mirar atrás.',
     },
     challenge: {
-      badge: 'Misión Actual: Reto 2026',
-      titlePrefix: '12 Proyectos en',
-      titleSuffix: '12 Meses',
-      subtitle: 'El objetivo es simple: construir y lanzar un producto tecnológico cada 30 días en público.',
+      badge: 'Laboratorio personal',
+      titlePrefix: 'Ideas que',
+      titleSuffix: 'cobran vida',
+      subtitle: 'Experimentos, herramientas, aplicaciones y juegos creados en Marabunta Labs.',
       placeholder: 'Tu mejor email...',
-      button: 'Seguir el reto',
-      disclaimer: 'Únete a la marabunta y sé uno de los primeros en seguir el reto.',
+      button: 'Recibir novedades',
+      disclaimer: 'Únete a la marabunta y recibe novedades de los proyectos.',
     },
     common: {
-      statusBuild: 'Construyendo',
       statusLaunched: 'Lanzado',
       viewProject: 'Ver Proyecto',
       openProject: 'Abrir',
       demo: 'Demo',
-      moreTitle: 'Más apps en producción',
+      moreTitle: 'Más proyectos publicados',
+      challengeTitle: 'Reto completado en 2026: 12 proyectos en 12 meses',
       projectsLink: 'Proyectos',
       manageCookies: 'Gestionar cookies',
       footerKofi: 'Café',
@@ -44,9 +44,6 @@ const content = {
       contact: 'Contacto',
       months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
     },
-    lockedData: [
-      { title: 'Panel de control', desc: 'El centro de mando de todos los proyectos de Marabunta Labs.' },
-    ],
     faq: {
       title: 'Preguntas frecuentes',
       items: [
@@ -55,8 +52,8 @@ const content = {
           a: 'Es mi laboratorio personal de experimentación. El nombre viene de la marabunta, una legión de hormigas que no construye nidos permanentes y avanza sin parar. Lo uso para lanzar productos en público, sin mirar atrás.',
         },
         {
-          q: '¿En qué consiste el reto de 12 proyectos en 12 meses?',
-          a: 'En 2026 construyo y lanzo un producto tecnológico cada 30 días, en público. Cada tarjeta de arriba es un mes: de enero a noviembre ya están lanzados y el de diciembre se está construyendo.',
+          q: '¿Qué fue el reto de 12 proyectos en 12 meses?',
+          a: 'En 2026 construí y lancé un proyecto tecnológico por mes. El reto terminó con el panel de control en diciembre; sigo creando proyectos fuera de ese compromiso mensual.',
         },
         {
           q: '¿Qué tipo de proyectos hay?',
@@ -67,7 +64,7 @@ const content = {
           a: 'Muchos proyectos publican su código en GitHub, normalmente con licencia MIT. El panel de control de diciembre es privado.',
         },
         {
-          q: '¿Cómo puedo seguir el reto?',
+          q: '¿Cómo puedo seguir los proyectos?',
           a: 'Deja tu email en el formulario de arriba para recibir novedades por newsletter, o sígueme en X y GitHub. Puedes darte de baja desde cualquier correo.',
         },
         {
@@ -84,21 +81,21 @@ const content = {
       description: 'Marabunta refers to a legion of army ants that do not build permanent nests but march constantly, devouring everything. This lab is my unstoppable march to launch personal projects without looking back.',
     },
     challenge: {
-      badge: 'Current Mission: Challenge 2026',
-      titlePrefix: '12 Projects in',
-      titleSuffix: '12 Months',
-      subtitle: 'The goal is simple: build and ship a tech product every 30 days in public.',
+      badge: 'Personal experimentation lab',
+      titlePrefix: 'Ideas brought',
+      titleSuffix: 'to life',
+      subtitle: 'Experiments, tools, apps and games created at Marabunta Labs.',
       placeholder: 'Your best email...',
       button: 'Get updates',
-      disclaimer: 'Join the marabunta and be among the first to follow the challenge.',
+      disclaimer: 'Join the marabunta for updates on the projects.',
     },
     common: {
-      statusBuild: 'Building',
       statusLaunched: 'Launched',
       viewProject: 'View Project',
       openProject: 'Open',
       demo: 'Demo',
-      moreTitle: 'More live apps',
+      moreTitle: 'More published projects',
+      challengeTitle: 'Completed in 2026: 12 projects in 12 months',
       projectsLink: 'Projects',
       manageCookies: 'Manage cookies',
       footerKofi: 'Coffee',
@@ -110,9 +107,6 @@ const content = {
       contact: 'Contact',
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     },
-    lockedData: [
-      { title: 'Control Panel', desc: 'Mission control for every Marabunta Labs project.' },
-    ],
     faq: {
       title: 'Frequently asked questions',
       items: [
@@ -121,8 +115,8 @@ const content = {
           a: 'It is my personal experimentation lab. The name comes from the marabunta, a legion of army ants that builds no permanent nests and keeps marching. I use it to launch products in public, without looking back.',
         },
         {
-          q: 'What is the 12 Projects in 12 Months challenge?',
-          a: 'In 2026 I build and ship one tech product every 30 days, in public. Each card above is one month: January to November have launched and December is being built.',
+          q: 'What was the 12 Projects in 12 Months challenge?',
+          a: 'In 2026 I built and launched one tech project each month. The challenge ended with the control panel in December; I still create projects without that monthly commitment.',
         },
         {
           q: 'What kind of projects are there?',
@@ -133,7 +127,7 @@ const content = {
           a: 'Many projects publish their code on GitHub, usually under the MIT license. The December control panel is private.',
         },
         {
-          q: 'How can I follow the challenge?',
+          q: 'How can I follow the projects?',
           a: 'Leave your email in the form above to get updates by newsletter, or follow along on X and GitHub. You can unsubscribe from any email.',
         },
         {
@@ -244,7 +238,7 @@ export default function Home() {
       >
       {t.common.viewProject}
       </Link>
-      <a 
+      {project.live && <a
       href={project.live.url} 
       target="_blank" 
       rel="noopener noreferrer"
@@ -252,17 +246,17 @@ export default function Home() {
       className="inline-flex items-center text-sm font-medium text-slate-400 hover:text-indigo-400 transition-colors"
       >
       {t.common.openProject} <ExternalLink size={14} className="ml-1" />
-      </a>
+      </a>}
       {project.extra?.map((link) => (
         <a 
         key={link.url}
         href={link.url} 
         target="_blank" 
         rel="noopener noreferrer"
-        aria-label={`${t.common.demo} ${project.name}`}
+        aria-label={`${link.label} ${project.name}`}
         className="inline-flex items-center text-sm font-medium text-slate-400 hover:text-indigo-400 transition-colors"
         >
-        {t.common.demo} <ExternalLink size={14} className="ml-1" />
+        {link.label} <ExternalLink size={14} className="ml-1" />
         </a>
       ))}
       {project.github && (
@@ -367,7 +361,7 @@ export default function Home() {
         >
             <motion.div variants={fadeInUp}>
                 <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-indigo-900/40 text-indigo-300 text-sm font-bold mb-8 border border-indigo-500/30 backdrop-blur-md shadow-lg shadow-indigo-500/10">
-                    <Hammer size={18} />
+                    <Bug size={18} />
                     <span className="text-lg font-bold">{t.challenge.badge}</span>
                 </span>
             </motion.div>
@@ -443,28 +437,9 @@ export default function Home() {
             variants={staggerContainer}
             className="max-w-6xl mx-auto px-6"
         >
+            <h2 className="text-2xl font-bold text-white mb-6">{t.common.challengeTitle}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {challengeProjects.map((project) => renderCard(project, t.common.months[project.month as number]))}
-            {t.lockedData.map((project, index) => (
-                <motion.div 
-                    key={`locked-${index}`} 
-                    variants={fadeInUp}
-                    className="relative border rounded-xl p-6 transition-all duration-300 flex flex-col justify-between bg-slate-950/40 border-slate-800/50 opacity-80"
-                >
-                <div>
-                    <div className="flex justify-between items-start mb-4">
-                    <span className="text-xs font-mono text-slate-500 uppercase tracking-wider bg-slate-900 border border-slate-800 px-2 py-1 rounded">
-                        {t.common.months[challengeProjects.length + index]}
-                    </span>
-                    <span className="flex items-center gap-1 text-xs font-medium text-amber-400">
-                      <Hammer size={12} /> {t.common.statusBuild}
-                    </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
-                    <p className="text-slate-400 text-sm mb-6 min-h-[40px]">{project.desc}</p>
-                </div>
-                </motion.div>
-            ))}
             </div>
         </motion.div>
       </div>
