@@ -11,7 +11,8 @@ It handles the newsletter subscription (Kit integration), project showcase, and 
 
 Projects are defined in `app/projects/data.ts`. Set each project's `sortDate` to its publication date (`YYYY-MM-DD`); both the home page and the catalogue show the newest first within the new-project and 2026 challenge sections. Historical dates without a recorded launch date use the earliest available project date for ordering.
 Each project also declares its `platforms` and `topics` for the catalogue filters. Add labels in `app/projects/filters.ts` when introducing a new platform or topic.
-Run `node --test test/project-filters.test.mjs` with Node.js 22.18 or newer to test the catalogue filters.
+Project detail pages can show a video (`media`) or a feature screenshot (`screenshot`), with files stored in `public/media`.
+Run `node --test test/*.test.mjs` with Node.js 22.18 or newer to test catalogue filters and media assets.
 
 ## ⚡ Tech Stack
 

@@ -12,7 +12,7 @@ const subscribe = (cb: () => void) => {
 };
 const useReducedMotion = () => useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
 
-// Demo of a project (the clip published on X). Fixed aspect ratio so the page does not jump while loading.
+// Demo of a project. Fixed aspect ratio so the page does not jump while loading.
 // - loop: behaves like a GIF (muted, looping) and only plays while visible; with "reduce motion" it shows controls instead.
 // - video: normal player with controls; nothing is downloaded until the visitor presses play.
 export default function ProjectMedia({ media, name }: { media: Media; name: string }) {
@@ -51,13 +51,14 @@ export default function ProjectMedia({ media, name }: { media: Media; name: stri
         className={`rounded-xl border border-slate-800 bg-slate-900 h-auto ${portrait ? 'max-h-[70vh] w-auto mx-auto' : 'w-full'}`}
         style={{ aspectRatio: `${media.width} / ${media.height}` }}
       />
-      {media.x && (
+      {(media.caption || media.x) && (
         <figcaption className="mt-2 text-sm text-slate-500">
-          Launch clip, as published on{' '}
+          {media.caption}
+          {media.caption && media.x && ' '}
+          {media.x && <>Launch clip, as published on{' '}
           <a href={media.x} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 underline">
             X
-          </a>
-          .
+          </a>.</>}
         </figcaption>
       )}
     </figure>

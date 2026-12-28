@@ -10,7 +10,7 @@ export interface ProjectLink {
   url: string;
 }
 
-/** Launch clip published on X, served from /public/media (H.264, ≤720 px). */
+/** Project video served from /public/media (H.264, ≤720 px). */
 export interface ProjectMedia {
   src: string;
   poster: string;
@@ -20,6 +20,13 @@ export interface ProjectMedia {
   loop: boolean;
   /** Original post on X. */
   x?: string;
+  caption?: string;
+}
+
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
 export interface Project {
@@ -49,6 +56,7 @@ export interface Project {
   extra?: ProjectLink[];
   github?: string;
   media?: ProjectMedia;
+  screenshot?: ProjectScreenshot;
   schema: {
     type: 'WebApplication' | 'SoftwareApplication';
     category: string;
@@ -493,6 +501,7 @@ export const projects: Project[] = [
       'It was the December project and completed the 2026 challenge.',
     ],
     highlights: ['Project health and alerts', 'Development activity and analytics', 'Private access'],
+    media: { src: '/media/control-panel.mp4', poster: '/media/control-panel.jpg', width: 720, height: 406, loop: false, caption: 'This demonstration uses fictional data.' },
     schema: { type: 'WebApplication', category: 'DeveloperApplication', operatingSystem: 'Web' },
   },
   {
@@ -513,6 +522,7 @@ export const projects: Project[] = [
       'Choose lamp shapes, typefaces and colours, then export the animation as a looping GIF.',
     ],
     highlights: ['Simulated wax', 'Custom lamp shapes and colours', 'GIF export'],
+    screenshot: { src: '/media/lavatype-screenshot.jpg', alt: 'Lavatype showing four lava lamps and controls for a custom message', caption: 'A message animated in four lava lamps.' },
     live: { label: 'Open Lavatype', url: 'https://lavalamp-typo.vercel.app' },
     github: 'https://github.com/marabunta-labs/lavalamp-typo',
     schema: { type: 'WebApplication', category: 'MultimediaApplication', operatingSystem: 'Web', inLanguage: ['en', 'es'] },
@@ -535,6 +545,7 @@ export const projects: Project[] = [
       'Edit the points and labels, then export a printable PDF, PNG or SVG. Images stay in your browser.',
     ],
     highlights: ['Adjustable difficulty', 'Point and label editor', 'PDF, PNG and SVG export'],
+    screenshot: { src: '/media/puntitos-screenshot.jpg', alt: 'Puntitos editor showing a cat drawing converted to numbered dots', caption: 'Editing the dots and labels of a printable puzzle.' },
     live: { label: 'Open Puntitos', url: 'https://puntitos-puce.vercel.app' },
     github: 'https://github.com/marabunta-labs/puntitos',
     schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web' },
@@ -557,6 +568,7 @@ export const projects: Project[] = [
       'It also sorts keys, flags duplicate keys and reports errors with their line and column.',
     ],
     highlights: ['Validation and formatting', 'Value-based comparison', 'Duplicate key warnings'],
+    screenshot: { src: '/media/json-lens-screenshot.jpg', alt: 'JSON Lens comparing two documents and highlighting a changed value', caption: 'Comparing two JSON documents with example data.' },
     live: { label: 'Install from the VS Code Marketplace', url: 'https://marketplace.visualstudio.com/items?itemName=Marabunta.json-lens' },
     github: 'https://github.com/marabunta-labs/json-lens',
     schema: { type: 'SoftwareApplication', category: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux' },
@@ -579,6 +591,7 @@ export const projects: Project[] = [
       'It supports PostgreSQL, MySQL and MariaDB, SQL Server and Oracle, with filters and export options.',
     ],
     highlights: ['Interactive ER diagrams', 'Schema filters and search', 'PNG, SVG, Mermaid and JSON export'],
+    screenshot: { src: '/media/sql-dbmap-screenshot.jpg', alt: 'SQL DBMap showing related customer, order and product tables', caption: 'An entity-relationship diagram from an example schema.' },
     live: { label: 'Install from the VS Code Marketplace', url: 'https://marketplace.visualstudio.com/items?itemName=Marabunta.sql-dbmap' },
     github: 'https://github.com/marabunta-labs/sql-dbmap',
     schema: { type: 'SoftwareApplication', category: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux' },
@@ -601,6 +614,7 @@ export const projects: Project[] = [
       'The game includes free and story modes, character choices and several backgrounds.',
     ],
     highlights: ['Play online or offline', 'Free and story modes', 'Unofficial fan project'],
+    media: { src: '/media/poke-runner.mp4', poster: '/media/poke-runner.jpg', width: 720, height: 406, loop: false },
     live: { label: 'Play Poké Runner', url: 'https://marabunta-labs.github.io/poke-runner/' },
     extra: [{ label: 'Download extension', url: 'https://github.com/marabunta-labs/poke-runner/releases/latest' }],
     github: 'https://github.com/marabunta-labs/poke-runner',
@@ -624,6 +638,7 @@ export const projects: Project[] = [
       'Save a list of schools and read anonymous reviews from other teachers.',
     ],
     highlights: ['School map and filters', 'Driving and walking routes', 'Saved lists and reviews'],
+    screenshot: { src: '/media/destinos-docentes-screenshot.jpg', alt: 'Destinos Docentes map showing groups of schools across Spain', caption: 'Explore schools on the map. Map data © OpenStreetMap contributors.' },
     live: { label: 'Open Destinos Docentes', url: 'https://destinos-docentes.vercel.app' },
     schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web', inLanguage: ['es'] },
   },
@@ -645,6 +660,7 @@ export const projects: Project[] = [
       'Activities cover characters, directions and clothing, with a projector mode for the classroom.',
     ],
     highlights: ['Voice-controlled activities', 'French vocabulary practice', 'Classroom projector mode'],
+    screenshot: { src: '/media/parle-et-joue-screenshot.jpg', alt: 'Parle et joue changes a character after a French sentence describing blond hair and a red shirt', caption: 'The character changes to match a French description.' },
     live: { label: 'Open Parle et joue', url: 'https://frances-voz.vercel.app' },
     schema: { type: 'WebApplication', category: 'EducationalApplication', operatingSystem: 'Web', inLanguage: ['fr'] },
   },

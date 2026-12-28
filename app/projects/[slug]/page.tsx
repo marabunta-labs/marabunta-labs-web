@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import { pageMetadata } from '../../lib/metadata';
@@ -113,6 +114,18 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         {project.media && <ProjectMedia media={project.media} name={project.name} />}
+        {project.screenshot && (
+          <figure className="mb-12">
+            <Image
+              src={project.screenshot.src}
+              alt={project.screenshot.alt}
+              width={1200}
+              height={750}
+              className="w-full h-auto rounded-xl border border-slate-800 bg-slate-900"
+            />
+            <figcaption className="mt-2 text-sm text-slate-500">{project.screenshot.caption}</figcaption>
+          </figure>
+        )}
 
         <h2 className="text-xl font-bold text-white mb-3">About {project.name}</h2>
         <div className="space-y-4 leading-relaxed text-slate-400 mb-10">
