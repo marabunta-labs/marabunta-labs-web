@@ -28,6 +28,12 @@ const kindLabel = {
   bot: 'Telegram bot',
 } as const;
 
+const projectGroups = [
+  { title: 'New projects', items: projectsNewestFirst.filter((project) => project.month === undefined) },
+  { title: 'The 2026 challenge', items: projectsNewestFirst.filter((project) => project.month !== undefined) },
+];
+const groupedProjects = projectGroups.flatMap((group) => group.items);
+
 export default function ProjectsPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -41,7 +47,7 @@ export default function ProjectsPage() {
         isPartOf: { '@type': 'WebSite', url: SITE_URL, name: 'Marabunta Labs' },
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: projectsNewestFirst.map((p, i) => ({
+          itemListElement: groupedProjects.map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
             url: `${SITE_URL}/projects/${p.slug}`,
@@ -66,8 +72,11 @@ export default function ProjectsPage() {
           Marabunta Labs is a personal experimentation lab. Explore {projectsNewestFirst.length} tools, apps,
           games and more, including the 12 projects from the completed 2026 challenge.
         </p>
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projectsNewestFirst.map((p) => (
+        {projectGroups.map((group) => (
+        <section key={group.title} className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6">{group.title}</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {group.items.map((p) => (
             <li key={p.slug}>
               <Link
                 href={`/projects/${p.slug}`}
@@ -86,7 +95,9 @@ export default function ProjectsPage() {
               </Link>
             </li>
           ))}
-        </ul>
+          </ul>
+        </section>
+        ))}
       </div>
       </div>
       <SiteFooter />

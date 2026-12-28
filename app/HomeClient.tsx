@@ -29,7 +29,7 @@ const content = {
     common: {
       statusLaunched: 'Lanzado',
       viewProject: 'Ver Proyecto',
-      projectsTitle: 'Todos los proyectos',
+      projectsTitle: 'Nuevos proyectos',
       projectsSubtitle: 'Los más recientes primero.',
       challengeBadge: 'Reto completado · 2026',
       challengeTitle: '12 proyectos.',
@@ -95,7 +95,7 @@ const content = {
     common: {
       statusLaunched: 'Launched',
       viewProject: 'View Project',
-      projectsTitle: 'All projects',
+      projectsTitle: 'New projects',
       projectsSubtitle: 'Newest first.',
       challengeBadge: 'Challenge completed · 2026',
       challengeTitle: '12 projects.',
@@ -144,6 +144,9 @@ const content = {
     },
   }
 };
+
+const newProjects = projectsNewestFirst.filter((project) => project.month === undefined);
+const challengeProjects = projectsNewestFirst.filter((project) => project.month !== undefined);
 
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 60 },
@@ -400,20 +403,6 @@ export default function Home() {
 
       <section className="bg-slate-900 pb-24">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="relative overflow-hidden rounded-3xl border border-indigo-400/30 bg-gradient-to-br from-indigo-950 via-slate-950 to-cyan-950 p-8 md:p-12 mb-16 shadow-xl shadow-indigo-950/30">
-            <div aria-hidden="true" className="absolute -right-10 -top-20 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
-            <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-sm font-bold text-indigo-200">
-                <Sparkles size={16} /> {t.common.challengeBadge}
-              </span>
-              <h2 className="mt-5 text-4xl md:text-6xl font-black tracking-tight text-white">
-                {t.common.challengeTitle}{' '}
-                <span className="text-indigo-300">{t.common.challengeHighlight}</span>
-              </h2>
-              <p className="mt-4 text-lg text-slate-300">{t.common.challengeDescription}</p>
-            </div>
-          </div>
-
           <h2 className="text-3xl font-bold text-white mb-2">{t.common.projectsTitle}</h2>
           <p className="text-slate-400 mb-8">{t.common.projectsSubtitle}</p>
           <motion.div
@@ -421,12 +410,35 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16"
           >
-            {projectsNewestFirst.map((project) =>
-              renderCard(project, project.month === undefined ? undefined : t.common.months[project.month])
-            )}
+            {newProjects.map((project) => renderCard(project))}
           </motion.div>
+
+          <section aria-labelledby="challenge-title" className="relative overflow-hidden rounded-3xl border border-indigo-400/30 bg-gradient-to-br from-indigo-950 via-slate-950 to-cyan-950 p-6 md:p-12 shadow-xl shadow-indigo-950/30">
+            <div aria-hidden="true" className="absolute -right-10 -top-20 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
+            <div className="relative">
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-sm font-bold text-indigo-200">
+                <Sparkles size={16} /> {t.common.challengeBadge}
+              </span>
+              <h2 id="challenge-title" className="mt-5 text-4xl md:text-6xl font-black tracking-tight text-white">
+                {t.common.challengeTitle}{' '}
+                <span className="text-indigo-300">{t.common.challengeHighlight}</span>
+              </h2>
+              <p className="mt-4 text-lg text-slate-300">{t.common.challengeDescription}</p>
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-100px" }}
+                variants={staggerContainer}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10"
+              >
+                {challengeProjects.map((project) =>
+                  renderCard(project, project.month === undefined ? undefined : t.common.months[project.month])
+                )}
+              </motion.div>
+            </div>
+          </section>
         </div>
       </section>
 

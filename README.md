@@ -9,7 +9,7 @@ This repository contains the source code for the **Marabunta Labs Landing Page**
 
 It handles the newsletter subscription (Kit integration), project showcase, and serves as the main entry point for the Marabunta ecosystem.
 
-Projects are defined in `app/projects/data.ts`. Set each project's `sortDate` to its publication date (`YYYY-MM-DD`); the home page and project catalogue show the newest first. Historical dates without a recorded launch date use the earliest available project date for ordering.
+Projects are defined in `app/projects/data.ts`. Set each project's `sortDate` to its publication date (`YYYY-MM-DD`); both the home page and the catalogue show the newest first within the new-project and 2026 challenge sections. Historical dates without a recorded launch date use the earliest available project date for ordering.
 
 ## ⚡ Tech Stack
 
