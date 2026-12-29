@@ -19,6 +19,7 @@
 - [Control Panel](https://marabunta-labs.vercel.app/projects/control-panel): A private dashboard for the status, analytics and history of Marabunta Labs projects.
 - [Lavatype](https://marabunta-labs.vercel.app/projects/lavatype): Create animated messages with simulated lava lamp wax.
 - [Only1](https://marabunta-labs.vercel.app/projects/only1): Make your own find-the-match card game from your pictures.
+- [Poké Arena](https://marabunta-labs.vercel.app/projects/poke-arena): Unofficial Pokémon battle sandbox in the browser.
 - [Puntitos](https://marabunta-labs.vercel.app/projects/puntitos): Turn drawings into printable connect-the-dots puzzles.
 - [JSON Lens](https://marabunta-labs.vercel.app/projects/json-lens): Validate, format and compare JSON in VS Code.
 - [SQL DBMap](https://marabunta-labs.vercel.app/projects/sql-dbmap): Generate interactive database diagrams from SQL files.

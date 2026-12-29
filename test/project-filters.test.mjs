@@ -12,7 +12,7 @@ test('empty filters preserve all projects and their order', () => {
 });
 
 test('search ignores case and accents and searches descriptions', () => {
-  assert.deepEqual(filter('  POKE  ').map((project) => project.slug), ['poke-runner']);
+  assert.deepEqual(filter('  POKE  ').map((project) => project.slug), ['poke-arena', 'poke-runner']);
   assert.ok(filter('bases de datos').some((project) => project.slug === 'sql-dbmap'));
   assert.deepEqual(filter('no-such-project'), []);
 });

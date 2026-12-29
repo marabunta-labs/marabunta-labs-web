@@ -3,7 +3,7 @@ import { projects } from './projects/data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://marabunta-labs.vercel.app'
-  const lastModified = new Date('2026-12-28')
+  const lastModified = new Date('2026-12-29')
 
   return [
     {
