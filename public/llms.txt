@@ -24,6 +24,7 @@
 - [Mazelets](https://marabunta-labs.vercel.app/projects/mazelets): Turn any drawing into a printable maze.
 - [Tanglets](https://marabunta-labs.vercel.app/projects/tanglets): Make printable follow-the-rope puzzles.
 - [Paintlets](https://marabunta-labs.vercel.app/projects/paintlets): Turn a photo into paint by numbers.
+- [Printlets](https://marabunta-labs.vercel.app/projects/printlets): Make printable games, or print a ready-made one.
 - [Puntitos](https://marabunta-labs.vercel.app/projects/puntitos): Turn drawings into printable connect-the-dots puzzles.
 - [JSON Lens](https://marabunta-labs.vercel.app/projects/json-lens): Validate, format and compare JSON in VS Code.
 - [SQL DBMap](https://marabunta-labs.vercel.app/projects/sql-dbmap): Generate interactive database diagrams from SQL files.
