@@ -23,6 +23,7 @@
 - [Rana Simulator](https://marabunta-labs.vercel.app/projects/rana-simulator): The Spanish frog toss game in 3D.
 - [Mazelets](https://marabunta-labs.vercel.app/projects/mazelets): Turn any drawing into a printable maze.
 - [Tanglets](https://marabunta-labs.vercel.app/projects/tanglets): Make printable follow-the-rope puzzles.
+- [Paintlets](https://marabunta-labs.vercel.app/projects/paintlets): Turn a photo into paint by numbers.
 - [Puntitos](https://marabunta-labs.vercel.app/projects/puntitos): Turn drawings into printable connect-the-dots puzzles.
 - [JSON Lens](https://marabunta-labs.vercel.app/projects/json-lens): Validate, format and compare JSON in VS Code.
 - [SQL DBMap](https://marabunta-labs.vercel.app/projects/sql-dbmap): Generate interactive database diagrams from SQL files.
