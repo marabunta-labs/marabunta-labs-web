@@ -20,6 +20,7 @@
 - [Lavatype](https://marabunta-labs.vercel.app/projects/lavatype): Create animated messages with simulated lava lamp wax.
 - [Only1](https://marabunta-labs.vercel.app/projects/only1): Make your own find-the-match card game from your pictures.
 - [Poké Arena](https://marabunta-labs.vercel.app/projects/poke-arena): Unofficial Pokémon battle sandbox in the browser.
+- [Rana Simulator](https://marabunta-labs.vercel.app/projects/rana-simulator): The Spanish frog toss game in 3D.
 - [Mazelets](https://marabunta-labs.vercel.app/projects/mazelets): Turn any drawing into a printable maze.
 - [Tanglets](https://marabunta-labs.vercel.app/projects/tanglets): Make printable follow-the-rope puzzles.
 - [Puntitos](https://marabunta-labs.vercel.app/projects/puntitos): Turn drawings into printable connect-the-dots puzzles.
